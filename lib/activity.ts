@@ -7,7 +7,20 @@ import { readBoundedJson } from "./bounded-json";
 
 export const GITHUB_USER = "ShivamChavan01";
 export const MAX_ITEMS = 8;
-const EXCLUDED_OWNERS = ["kirankumarmaili"];
+const EXCLUDED_OWNERS = ["kirankumarmaili", "is-a-dev"];
+/** Curated portfolio repos (single source of truth). Forks and the portfolio repo itself are deliberately absent. */
+export const ACTIVITY_REPOS = [
+  "cutroom",
+  "voiceScope",
+  "agent-platform",
+  "MCP_Foundry",
+  "autoace-voice-tone-classifier",
+  "opencode-terminal",
+  "voicecli",
+  "jira-cicd-panel",
+  "supabase-lingo",
+].map((name) => `${GITHUB_USER}/${name}`);
+const NOISE_REPOS = ["shivamchavan01/portfilio", "shivamchavan01/t3code"];
 const REPO_RE = /^[A-Za-z0-9_.-]{1,100}\/[A-Za-z0-9_.-]{1,100}$/;
 
 export type ActivityKind = "commit" | "pr" | "release";
@@ -25,7 +38,7 @@ const validDate = (v: unknown) => {
 
 export function isExcludedRepo(repo: string): boolean {
   const lower = repo.toLowerCase();
-  return EXCLUDED_OWNERS.some((owner) => lower.startsWith(`${owner}/`) || lower === owner) || lower.endsWith("/garadi") || lower === "garadi";
+  return NOISE_REPOS.includes(lower) || EXCLUDED_OWNERS.some((owner) => lower.startsWith(`${owner}/`) || lower === owner) || lower.endsWith("/garadi") || lower === "garadi";
 }
 
 function safeRepo(v: unknown): string {
@@ -48,37 +61,48 @@ function cleanTitle(v: unknown): string {
   return str(v, 400).split("\n")[0].replace(/\s+/g, " ").slice(0, 120);
 }
 
-/** Public events -> grouped pushes (one per repo per UTC day) and releases. */
-export function parseEvents(raw: unknown): { pushes: PushCandidate[]; releases: ActivityItem[] } {
-  const pushes = new Map<string, PushCandidate>();
-  const releases: ActivityItem[] = [];
-  if (!Array.isArray(raw)) return { pushes: [], releases };
-  for (const event of raw.slice(0, 300)) {
-    if (!isRecord(event) || event.public === false) continue;
-    const repoObj = isRecord(event.repo) ? event.repo : {};
-    const repo = safeRepo(repoObj.name);
-    const date = validDate(event.created_at);
-    const payload = isRecord(event.payload) ? event.payload : {};
-    if (!repo || !date) continue;
-    if (event.type === "PushEvent") {
-      const sha = str(payload.head, 40);
-      if (!/^[0-9a-f]{40}$/i.test(sha)) continue;
-      const key = `${repo}@${date.slice(0, 10)}`;
-      const existing = pushes.get(key);
-      if (!existing) pushes.set(key, { repo, date, sha, pushes: 1 });
-      else {
-        existing.pushes += 1;
-        if (date > existing.date) Object.assign(existing, { date, sha });
-      }
-    } else if (event.type === "ReleaseEvent" && payload.action === "published" && isRecord(payload.release)) {
-      const release = payload.release;
-      if (release.draft === true) continue;
-      const url = safeGithubUrl(release.html_url, repo);
-      const title = cleanTitle(release.name) || cleanTitle(release.tag_name);
-      if (url && title) releases.push({ kind: "release", date, repo, title, url });
+/** Commits for one allowlisted repo -> one item per UTC day (newest commit titles the group). */
+export function parseCommits(repoName: string, raw: unknown): ActivityItem[] {
+  const repo = safeRepo(repoName);
+  if (!repo || !ACTIVITY_REPOS.includes(repo) || !Array.isArray(raw)) return [];
+  const days = new Map<string, { date: string; sha: string; title: string; count: number }>();
+  for (const c of raw.slice(0, 100)) {
+    if (!isRecord(c) || !isRecord(c.commit)) continue;
+    const sha = str(c.sha, 40);
+    const author = isRecord(c.commit.author) ? c.commit.author : {};
+    const date = validDate(author.date) || validDate((isRecord(c.commit.committer) ? c.commit.committer : {}).date);
+    const title = cleanTitle(c.commit.message);
+    if (!/^[0-9a-f]{40}$/i.test(sha) || !date || !title) continue;
+    const key = date.slice(0, 10);
+    const day = days.get(key);
+    if (!day) days.set(key, { date, sha, title, count: 1 });
+    else {
+      day.count += 1;
+      if (date > day.date) Object.assign(day, { date, sha, title });
     }
   }
-  return { pushes: [...pushes.values()], releases };
+  return [...days.values()].map((d) => ({
+    kind: "commit" as const,
+    date: d.date,
+    repo,
+    title: d.count > 1 ? `${d.title} (+${d.count - 1} more commits)` : d.title,
+    url: `https://github.com/${repo}/commit/${d.sha}`,
+  }));
+}
+
+/** Releases for one allowlisted repo. */
+export function parseReleases(repoName: string, raw: unknown): ActivityItem[] {
+  const repo = safeRepo(repoName);
+  if (!repo || !ACTIVITY_REPOS.includes(repo) || !Array.isArray(raw)) return [];
+  const out: ActivityItem[] = [];
+  for (const r of raw.slice(0, 20)) {
+    if (!isRecord(r) || r.draft === true) continue;
+    const date = validDate(r.published_at);
+    const title = cleanTitle(r.name) || cleanTitle(r.tag_name);
+    const url = safeGithubUrl(r.html_url, repo);
+    if (date && title && url) out.push({ kind: "release", date, repo, title, url });
+  }
+  return out;
 }
 
 /** Search API result -> merged, public, authored PRs. */
@@ -94,14 +118,6 @@ export function parseMergedPRs(raw: unknown): ActivityItem[] {
     if (merged && repo && title && url) out.push({ kind: "pr", date: merged, repo, title, url });
   }
   return out;
-}
-
-/** Commit object (repos/:r/commits/:sha) -> title and URL. */
-export function commitItem(push: PushCandidate, raw: unknown): ActivityItem {
-  const commit = isRecord(raw) && isRecord(raw.commit) ? raw.commit : {};
-  const title = cleanTitle(commit.message) || "Pushed changes";
-  const url = `https://github.com/${push.repo}/commit/${push.sha}`;
-  return { kind: "commit", date: push.date, repo: push.repo, title: push.pushes > 1 ? `${title} (+${push.pushes - 1} more pushes)` : title, url };
 }
 
 export function buildItems(...lists: ActivityItem[][]): ActivityItem[] {
@@ -163,8 +179,7 @@ export async function fetchActivity(token = process.env.GITHUB_TOKEN): Promise<A
   const rest = { headers, next: { revalidate: REVALIDATE } } as RequestInit;
   const query = encodeURIComponent(`author:${GITHUB_USER} type:pr is:merged is:public -user:kirankumarmaili`);
 
-  const [events, prs, calendar] = await Promise.allSettled([
-    getJson(`https://api.github.com/users/${GITHUB_USER}/events/public?per_page=100`, rest),
+  const [prs, calendar, ...perRepo] = await Promise.allSettled([
     getJson(`https://api.github.com/search/issues?q=${query}&sort=updated&order=desc&per_page=10`, rest),
     token
       ? getJson("https://api.github.com/graphql", {
@@ -177,21 +192,17 @@ export async function fetchActivity(token = process.env.GITHUB_TOKEN): Promise<A
           next: { revalidate: REVALIDATE },
         } as RequestInit)
       : Promise.resolve(null),
+    ...ACTIVITY_REPOS.flatMap((repo) => [
+      // Default branch is implied. No author filter: some commits are authored with an
+      // unlinked local email and GitHub would drop them from an author-filtered list.
+      getJson(`https://api.github.com/repos/${repo}/commits?per_page=15`, rest).then((r) => parseCommits(repo, r)),
+      getJson(`https://api.github.com/repos/${repo}/releases?per_page=3`, rest).then((r) => parseReleases(repo, r)),
+    ]),
   ]);
 
-  const parsed = events.status === "fulfilled" ? parseEvents(events.value) : { pushes: [], releases: [] };
-  const recentPushes = parsed.pushes.sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, MAX_ITEMS);
-  const commits = await Promise.all(
-    recentPushes.map(async (push) => {
-      try {
-        return commitItem(push, await getJson(`https://api.github.com/repos/${push.repo}/commits/${push.sha}`, rest));
-      } catch {
-        return commitItem(push, null);
-      }
-    }),
-  );
+  const repoItems = perRepo.flatMap((r) => (r.status === "fulfilled" ? (r.value as ActivityItem[]) : []));
   return {
-    items: buildItems(commits, parsed.releases, prs.status === "fulfilled" ? parseMergedPRs(prs.value).filter((pr) => !pr.repo.toLowerCase().startsWith(`${GITHUB_USER.toLowerCase()}/`)) : []),
+    items: buildItems(repoItems, prs.status === "fulfilled" ? parseMergedPRs(prs.value).filter((pr) => !pr.repo.toLowerCase().startsWith(`${GITHUB_USER.toLowerCase()}/`)) : []),
     calendar: calendar.status === "fulfilled" ? parseCalendar(calendar.value) : null,
   };
 }
