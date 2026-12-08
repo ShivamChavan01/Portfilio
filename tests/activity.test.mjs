@@ -4,38 +4,51 @@ import { require } from "./register.mjs";
 
 const a = require("../lib/activity.ts");
 const sha = (n) => String(n).padStart(40, "a");
-const push = (repo, date, n = 1, extra = {}) => ({ type: "PushEvent", public: true, repo: { name: repo }, created_at: date, payload: { head: sha(n) }, ...extra });
 
-test("employer and private repos are excluded everywhere", () => {
-  assert.equal(a.isExcludedRepo("kirankumarmaili/garadi"), true);
-  assert.equal(a.isExcludedRepo("KiranKumarMaili/other"), true);
-  assert.equal(a.isExcludedRepo("someone/garadi"), true);
-  const { pushes } = a.parseEvents([
-    push("kirankumarmaili/garadi", "2026-12-01T10:00:00Z"),
-    push("ShivamChavan01/secret", "2026-12-01T10:00:00Z", 2, { public: false }),
-    push("ShivamChavan01/cutroom", "2026-12-01T10:00:00Z", 3),
-  ]);
-  assert.deepEqual(pushes.map((p) => p.repo), ["ShivamChavan01/cutroom"]);
+const commit = (n, date, message = `msg ${n}`) => ({ sha: sha(n), commit: { message, author: { date } } });
+
+test("employer repos, forks, the portfolio repo and is-a-dev are excluded", () => {
+  for (const r of ["kirankumarmaili/garadi", "KiranKumarMaili/other", "someone/garadi", "ShivamChavan01/t3code", "ShivamChavan01/Portfilio", "is-a-dev/register"]) {
+    assert.equal(a.isExcludedRepo(r), true, r);
+  }
   const prs = a.parseMergedPRs({ items: [
-    { title: "x", html_url: "https://github.com/kirankumarmaili/garadi/pull/1", repository_url: "https://api.github.com/repos/kirankumarmaili/garadi", pull_request: { merged_at: "2026-01-01T00:00:00Z" } },
+    { title: "x", html_url: "https://github.com/is-a-dev/register/pull/1", repository_url: "https://api.github.com/repos/is-a-dev/register", pull_request: { merged_at: "2026-01-01T00:00:00Z" } },
     { title: "ok", html_url: "https://github.com/eclipse-jkube/jkube/pull/2", repository_url: "https://api.github.com/repos/eclipse-jkube/jkube", pull_request: { merged_at: "2026-01-01T00:00:00Z" } },
   ] });
   assert.deepEqual(prs.map((p) => p.repo), ["eclipse-jkube/jkube"]);
-  const items = a.buildItems([{ kind: "commit", date: "2026-01-01T00:00:00Z", repo: "kirankumarmaili/x", title: "t", url: "https://github.com/kirankumarmaili/x/commit/1" }]);
-  assert.equal(items.length, 0);
+  assert.equal(a.buildItems([{ kind: "commit", date: "2026-01-01T00:00:00Z", repo: "kirankumarmaili/x", title: "t", url: "https://github.com/kirankumarmaili/x/commit/1" }]).length, 0);
 });
 
-test("pushes group per repo and day, newest head wins", () => {
-  const { pushes } = a.parseEvents([
-    push("u/r", "2026-12-01T09:00:00Z", 1),
-    push("u/r", "2026-12-01T11:00:00Z", 2),
-    push("u/r", "2026-12-02T11:00:00Z", 3),
-  ]);
-  assert.equal(pushes.length, 2);
-  const day1 = pushes.find((p) => p.date.startsWith("2026-12-01"));
-  assert.equal(day1.pushes, 2);
-  assert.equal(day1.sha, sha(2));
-  assert.match(a.commitItem(day1, { commit: { message: "Fix thing\n\nbody" } }).title, /^Fix thing \(\+1 more pushes\)$/);
+test("commits only come from the allowlist and group per day", () => {
+  assert.equal(a.ACTIVITY_REPOS.includes("ShivamChavan01/cutroom"), true);
+  assert.equal(a.ACTIVITY_REPOS.some((r) => /t3code|portfilio/i.test(r)), false);
+  const raw = [commit(1, "2026-12-08T19:39:55Z", "Newest\n\nbody"), commit(2, "2026-12-08T19:35:59Z"), commit(3, "2026-11-20T10:00:00Z")];
+  const items = a.parseCommits("ShivamChavan01/cutroom", raw);
+  assert.equal(items.length, 2);
+  assert.equal(items[0].title, "Newest (+1 more commits)");
+  assert.ok(items[0].url.endsWith(`/commit/${sha(1)}`));
+  assert.deepEqual(a.parseCommits("ShivamChavan01/t3code", raw), []);
+  assert.deepEqual(a.parseCommits("ShivamChavan01/Portfilio", raw), []);
+  assert.deepEqual(a.parseCommits("kirankumarmaili/garadi", raw), []);
+});
+
+test("a failing repo does not break the feed", async () => {
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const u = String(url);
+    const json = (v, ok = true) => new Response(JSON.stringify(v), { status: ok ? 200 : 500 });
+    if (u.includes("/repos/ShivamChavan01/cutroom/commits")) return json([commit(1, "2026-12-08T19:39:55Z", "Cutroom work")]);
+    if (u.includes("/commits")) return json({}, false);
+    if (u.includes("/releases")) throw new Error("network");
+    return json({ items: [] });
+  };
+  try {
+    const out = await a.fetchActivity(undefined);
+    assert.deepEqual(out.items.map((i) => i.title), ["Cutroom work"]);
+    assert.equal(out.calendar, null);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
 });
 
 test("items are sorted newest first and capped", () => {
@@ -46,20 +59,22 @@ test("items are sorted newest first and capped", () => {
   assert.ok(out.every((item, i) => i === 0 || out[i - 1].date >= item.date));
 });
 
-test("releases need a same-repo github URL; unsafe URLs are dropped", () => {
-  const rel = (url) => ({ type: "ReleaseEvent", repo: { name: "u/r" }, created_at: "2026-12-01T00:00:00Z", payload: { action: "published", release: { name: "v1", html_url: url } } });
-  assert.equal(a.parseEvents([rel("https://github.com/u/r/releases/tag/v1")]).releases.length, 1);
-  assert.equal(a.parseEvents([rel("https://evil.test/u/r/releases/tag/v1")]).releases.length, 0);
-  assert.equal(a.parseEvents([rel("javascript:alert(1)")]).releases.length, 0);
+test("releases need a same-repo github URL; unsafe URLs and drafts are dropped", () => {
+  const rel = (url, extra = {}) => [{ name: "v1", published_at: "2026-12-01T00:00:00Z", html_url: url, ...extra }];
+  const repo = "ShivamChavan01/voicecli";
+  assert.equal(a.parseReleases(repo, rel("https://github.com/ShivamChavan01/voicecli/releases/tag/v1")).length, 1);
+  assert.equal(a.parseReleases(repo, rel("https://evil.test/ShivamChavan01/voicecli/releases/tag/v1")).length, 0);
+  assert.equal(a.parseReleases(repo, rel("javascript:alert(1)")).length, 0);
+  assert.equal(a.parseReleases(repo, rel("https://github.com/ShivamChavan01/voicecli/releases/tag/v1", { draft: true })).length, 0);
 });
 
 test("malformed GitHub responses yield empty results, not throws", () => {
-  for (const bad of [null, undefined, 5, "x", {}, [], [null, 1, "x", {}, { type: "PushEvent" }], { items: "no" }, { items: [null, 3, {}] }]) {
-    assert.doesNotThrow(() => a.parseEvents(bad));
+  for (const bad of [null, undefined, 5, "x", {}, [], [null, 1, "x", {}, { commit: 3 }], { items: "no" }, { items: [null, 3, {}] }]) {
+    assert.deepEqual(a.parseCommits("ShivamChavan01/cutroom", bad), []);
+    assert.deepEqual(a.parseReleases("ShivamChavan01/cutroom", bad), []);
     assert.deepEqual(a.parseMergedPRs(bad), []);
     assert.equal(a.parseCalendar(bad), null);
   }
-  assert.equal(a.commitItem({ repo: "u/r", date: "d", sha: sha(1), pushes: 1 }, 42).title, "Pushed changes");
 });
 
 test("calendar keeps counts only and validates shape", () => {
