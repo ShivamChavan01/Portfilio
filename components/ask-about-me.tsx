@@ -120,11 +120,11 @@ export default function AskAboutMe() {
           className="ask-panel"
           id="ask-panel"
           role="dialog"
-          aria-label="Ask about Shivam"
+          aria-label="Ask about my work"
         >
           <div className="ask-panel-header">
             <div>
-              <h2>Ask about Shivam</h2>
+              <h2>Ask about my work</h2>
               <p>Projects, experience, and the tools I use.</p>
             </div>
             <button
@@ -144,7 +144,7 @@ export default function AskAboutMe() {
             {state.kind === "idle" ? (
               <>
                 <p className="ask-intro">
-                  Ask about the reviewed profile and project records. Source links show the basis for each answer.
+                  Ask about my projects, skills or experience. Source links show where each answer comes from.
                 </p>
                 <div className="ask-suggestions">
                   {suggestions.map((text) => (

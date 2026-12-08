@@ -101,7 +101,7 @@ The text rail for every project follows the same rhythm: eyebrow / title / one-s
 - Use an actual Strivo dashboard capture only when the user supplies or commits it. Do not invent a dashboard image or functionality.
 - Begin with a modest perspective rotation and a small scale reduction. Progress moves it toward a flat, readable frame, then introduces two or three quiet UI highlight bands.
 - The visual atmosphere can use a faint data-grid texture, but all dashboard data shown must be real or clearly marked as illustrative.
-- Text should use the verified 1,400+ tests, 50+ gyms, 10+ tenants, 99% uptime, and reduced overhead/incidents claims from the source of truth.
+- Text should use the verified 1,400+ tests, 50+ tenants, about 100 gyms, 3,000+ members, 99% uptime, and reduced overhead/incidents claims from the source of truth.
 - Fallback: an honest CSS/SVG architecture plate focused on Angular → Micronaut/Java 21 → MongoDB/Change Streams.
 
 ### Open Agent — model/provider graph

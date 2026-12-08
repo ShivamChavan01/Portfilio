@@ -5,13 +5,13 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
   metadataBase: new URL("https://shivamchavan.is-a.dev"),
-  title: "Shivam Chavan · Full Stack Engineer",
+  title: "Shivam Chavan · Full-stack engineer",
   description:
-    "Full Stack Engineer in Bengaluru building production SaaS, voice AI observability, and LLM tooling. Currently building Strivo at Eazytag.",
+    "Full-stack engineer in Bengaluru building production SaaS, voice AI observability, and LLM tooling. Currently building Strivo at Eazytag.",
   openGraph: {
-    title: "Shivam Chavan · Full Stack Engineer",
+    title: "Shivam Chavan · Full-stack engineer",
     description:
-      "Full Stack Engineer in Bengaluru building production SaaS, voice AI observability, and LLM tooling. Currently building Strivo at Eazytag.",
+      "Full-stack engineer in Bengaluru building production SaaS, voice AI observability, and LLM tooling. Currently building Strivo at Eazytag.",
     type: "website",
     url: "/",
     siteName: "Shivam Chavan",
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Shivam Chavan · Full Stack Engineer",
+    title: "Shivam Chavan · Full-stack engineer",
     description:
-      "Full Stack Engineer in Bengaluru building production SaaS, voice AI observability, and LLM tooling.",
+      "Full-stack engineer in Bengaluru building production SaaS, voice AI observability, and LLM tooling.",
   },
 };
 

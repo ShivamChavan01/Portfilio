@@ -112,7 +112,7 @@ export function resolveFactSelection(content: string, candidates: readonly Profi
   for (const fact of facts) for (const [index, evidence] of fact.evidence.entries()) {
     if (!sources.has(evidence.href)) sources.set(evidence.href, {
       id: `${fact.id}:${index}`,
-      title: `${evidence.basis === "profile" ? "Profile provided" : evidence.basis === "code" ? "Code reviewed" : evidence.basis === "repository" ? "Repository documentation" : "Public record"} · ${evidence.title} · ${evidence.reviewedAt}`,
+      title: `${evidence.basis === "profile" ? "Profile" : evidence.basis === "code" ? "Source code" : evidence.basis === "repository" ? "Repository documentation" : "Public record"} · ${evidence.title}`,
       href: evidence.href,
     });
   }
@@ -128,8 +128,8 @@ export async function askGroq({ question, candidates, key, model, signal, fetche
   fetcher?: typeof fetch;
 }): Promise<({ ok: true } & GroundedAnswer) | { ok: false; status: number; message: string }> {
   const allowed = canonicalFacts(candidates);
-  if (!allowed.length) return { ok: true, answer: "That detail is not available in the reviewed portfolio records.", sources: [] };
-  if (model !== "openai/gpt-oss-20b") return { ok: false, status: 503, message: "The answer service is not configured for reviewed answers." };
+  if (!allowed.length) return { ok: true, answer: "That detail is not available in the portfolio.", sources: [] };
+  if (model !== "openai/gpt-oss-20b") return { ok: false, status: 503, message: "The answer service is not configured." };
   try {
     const response = await fetcher("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST", cache: "no-store", signal,
@@ -154,10 +154,10 @@ export async function askGroq({ question, candidates, key, model, signal, fetche
     }
     const content = readCompletion(await readBoundedJson({ body: response.body, maxBytes: 32768, signal }));
     const grounded = content === null ? null : resolveFactSelection(content, allowed);
-    if (!grounded) return { ok: false, status: 502, message: "The answer could not be matched to reviewed facts. Please rephrase your question." };
-    return grounded.answer ? { ok: true, ...grounded } : { ok: true, answer: "That detail is not available in the reviewed portfolio records.", sources: [] };
+    if (!grounded) return { ok: false, status: 502, message: "The answer could not be matched to the portfolio. Please rephrase your question." };
+    return grounded.answer ? { ok: true, ...grounded } : { ok: true, answer: "That detail is not available in the portfolio.", sources: [] };
   } catch {
-    return { ok: false, status: signal.aborted ? 504 : 502, message: signal.aborted ? "The answer took too long. Please try again." : "The answer service could not return a reviewed answer. Please try again shortly." };
+    return { ok: false, status: signal.aborted ? 504 : 502, message: signal.aborted ? "The answer took too long. Please try again." : "The answer service could not return an answer. Please try again shortly." };
   }
 }
 

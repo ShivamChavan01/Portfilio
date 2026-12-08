@@ -49,10 +49,10 @@ test("every approved statement has safe, dated evidence and identifiers are uniq
       if(e.basis==="code" || e.basis==="repository")assert.match(e.href,/\/blob\/[a-f0-9]{40}\//);
     }
   }
-  assert.match(fact("experience.scope").text,/profile-provided/);
-  assert.match(fact("oss.openmetadata").text,/closed and unmerged/);
+  assert.match(fact("experience.scope").text,/weekly on-call/);
+  assert.match(fact("oss.openmetadata").text,/closed without merging/);
   assert.match(fact("autoace.calibration").text,/three calibration calls/);
-  assert.match(fact("open-agent.fallback").text,/does not establish their current availability/);
+  assert.match(fact("open-agent.fallback").text,/availability changes over time/);
 });
 test("selection prompt contains reviewed facts, separates user instructions and never asks for prose", () => {
   const prompt=buildFactSelectionPrompt(findProfileFacts("Cutroom"));
@@ -72,7 +72,8 @@ test("server accepts only candidate IDs and renders canonical text and evidence"
   const result=resolveFactSelection(selection("voicescope.overview"),candidates);
   assert.equal(result.answer,fact("voicescope.overview").text);
   assert.deepEqual(result.sources.map(s=>s.href),fact("voicescope.overview").evidence.map(e=>e.href));
-  assert.ok(result.sources.every(s=>s.title.includes(candidates.flatMap(f=>f.evidence).find(e=>e.href===s.href).reviewedAt)));
+  assert.ok(result.sources.every(s=>s.title.includes(candidates.flatMap(f=>f.evidence).find(e=>e.href===s.href).title)));
+  assert.ok(result.sources.every(s=>!/\d{4}-\d{2}-\d{2}/.test(s.title)));
   const poisoned=candidates.map(f=>({...f,text:"Unverified $1M salary",evidence:[{href:"https://evil.test"}]}));
   assert.equal(resolveFactSelection(selection("voicescope.overview"),poisoned).answer,fact("voicescope.overview").text);
   assert.ok(!buildFactSelectionPrompt(poisoned).includes("Unverified"));

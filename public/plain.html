@@ -42,6 +42,14 @@
   li { margin-bottom: .75rem; }
   .contributions { list-style: none; padding: 0; }
   .contributions li { margin-bottom: 1.5rem; }
+  .gh-graph { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); gap: 2px; margin: .5rem 0; }
+  .gh-graph i { display: block; aspect-ratio: 1; min-width: 0; background: var(--line); opacity: .45; border-radius: 1px; }
+  .gh-graph i[data-l="1"] { background: var(--link); opacity: .3; }
+  .gh-graph i[data-l="2"] { background: var(--link); opacity: .5; }
+  .gh-graph i[data-l="3"] { background: var(--link); opacity: .75; }
+  .gh-graph i[data-l="4"] { background: var(--link); opacity: 1; }
+  .activity { list-style: none; padding: 0; margin: 1rem 0; }
+  .activity li { margin-bottom: .9rem; }
   footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .82rem; }
   @media (prefers-color-scheme: dark) {
     :root { --paper: #181816; --ink: #e0ded6; --muted: #b6b2a6; --line: #454239; --link: #d5b39d; }
@@ -73,14 +81,12 @@
 <summary>Engineering notes</summary>
 <div class="notes">
 <p><a href="https://cutroom-editor.vercel.app/">Open your own workspace</a></p>
-<p>Versioned browser video editing with brief-grounded proposals and merge review.</p>
-<p>A browser-editor prototype with alternate cuts, three-way timeline merges, and explicit conflict review. The November release adds brief-grounded Assistant proposals, local gain-match suggestions, synchronized multitrack playback, and full-resolution source editing copies. IndexedDB and OPFS restore local work with stale-tab overwrite protection. Timeline delivery uses interchange files. Rendered-sequence export and live collaboration remain unimplemented.</p>
+<p>A browser video editor with alternate cuts, three-way timeline merges, and explicit conflict review. Brief-grounded Assistant proposals are previewed before Apply. Share links let others play and compare chosen cuts and their history. Also: local gain-match suggestions, synchronized multitrack playback, and full-resolution source editing copies. IndexedDB and OPFS restore local work with stale-tab overwrite protection. Timeline delivery uses OTIO, FCPXML, EDL, or native JSON.</p>
 <p class="meta">TypeScript · React · IndexedDB · OPFS</p>
 <p><strong>The decision.</strong> Show the evidence behind an edit, preview its effect, and reject proposals that worsen required brief constraints.</p>
-<p><strong>Context.</strong> Cutroom explores alternate editing decisions with a shared timeline ancestor. The November release also brings the editing brief and authored source evidence into the review process.</p>
-<p><strong>Implementation.</strong> A pure TypeScript engine records undoable timeline operations and compares branches against a common ancestor. Bounded lexical and source-time retrieval connects a saved brief to authored timestamped notes. Required duration, source coverage, and ordering checks gate proposed edits. IndexedDB transactions reject stale-tab overwrites while OPFS keeps source media local.</p>
-<p><strong>Decisions.</strong> Merge conflicts require explicit choices. Assistant requests expose the evidence included and omitted, and edits are previewed before Apply. Three eligible manual gain edits can support a session-local suggestion on another clip. Synchronized buffering and separate full-resolution source editing copies preserve the original timeline references.</p>
-<p><strong>Current status.</strong> The November release is on main with successful CI and deployment statuses, and the public editor bundle contains the new UI. It remains a browser-editor prototype. Timeline exports use OTIO, FCPXML, EDL, or native JSON. Rendered-sequence export and live collaboration are not implemented. This audit did not rerun live Assistant generation or interactive editing.</p>
+<p><strong>Implementation.</strong> A TypeScript engine records undoable timeline operations and merges branches against a common ancestor. Bounded retrieval ties the editing brief to timestamped source notes, and duration, coverage, and ordering checks gate proposals. IndexedDB transactions reject stale-tab overwrites; OPFS keeps media local.</p>
+<p><strong>The hard part.</strong> Sharing without accounts: cuts, history, and footage are published by content hash to private object storage using presigned uploads. Only the creating device can update or stop a link, and recipients' edits stay on their device.</p>
+<p><strong>Limits.</strong> A browser-editor prototype. Rendered-sequence export and live collaboration are not implemented.</p>
 </div>
 </details>
 </article>
@@ -88,20 +94,17 @@
 <article class="project" id="project-voicescope" data-project="voicescope">
 <h3>VoiceScope</h3>
 <p>Voice AI observability for reviewing calls through transcript evidence, original audio, policy findings, and speech-to-text diagnostics.</p>
-<p class="meta">Latest features are on the development branch. The public demo uses the earlier version.</p>
-<p class="project-links"><a href="https://github.com/ShivamChavan01/voiceScope">GitHub</a> · <a href="https://voice-scope.vercel.app/runs">Earlier demo</a> · <a href="https://github.com/ShivamChavan01/voiceScope/tree/feat/voicescope-reliability-stt-demo">Latest code</a></p>
+<p class="meta">Live demo runs an earlier version; latest code is on GitHub.</p>
+<p class="project-links"><a href="https://github.com/ShivamChavan01/voiceScope">GitHub</a> · <a href="https://voice-scope.vercel.app/runs">Live demo</a> · <a href="https://github.com/ShivamChavan01/voiceScope/tree/feat/voicescope-reliability-stt-demo">Latest code</a></p>
 <details>
 <summary>Engineering notes</summary>
 <div class="notes">
-<p>Voice AI observability through evidence-linked post-call analysis and STT review.</p>
-<p>Voice AI observability for post-call inspection using transcripts, original audio, policy findings, and evaluator checks. The latest pushed development branch adds quote-linked Calls review, versioned refund and escalation checks, STT reference comparison, persistent Bolna ingestion receipts, and SQLite/FastEmbed retrieval. Its CI passes, while the public demo still runs the older main baseline. Automatic STT comparisons are labeled as transcript disagreement, and uncertain findings remain reviewable.</p>
+<p>Voice AI observability for post-call inspection using transcripts, original audio, policy findings, and evaluator checks. The latest code adds quote-linked Calls review, versioned refund and escalation checks, STT reference comparison, persistent Bolna ingestion receipts, and SQLite/FastEmbed retrieval. Automatic STT comparisons are labeled as transcript disagreement, and uncertain findings remain reviewable.</p>
 <p class="meta">Python · FastAPI · Next.js · TypeScript · SQLite · FastEmbed · Deepgram · PostgreSQL</p>
 <p><strong>The decision.</strong> Link findings to call evidence, retain applied policy versions, and withhold STT rates when the reference or alignment is insufficient.</p>
-<p><strong>Context.</strong> VoiceScope is voice AI observability focused on post-call inspection. Operators review policy findings, attributed transcripts, original audio, STT diagnostics, and evaluator-output checks in one Calls interface.</p>
-<p><strong>Implementation.</strong> FastAPI accepts audio, attributed text, and completed-call webhooks. The pipeline combines speaker attribution, configured policy checks, retrieved context, model analysis, and structured reporting. The latest pushed branch uses local FastEmbed/SQLite indexes with explicit index migration and per-store snapshots. Its Next.js interface links exact-quote findings back to transcript turns.</p>
-<p><strong>Engineering challenge.</strong> Uncertainty must survive the pipeline. Inferred speakers retain their provenance. Refund-completion claims need action evidence. Separate STT comparison distinguishes human-verified references from automatically generated references, and missing timing or alignment can withhold a rate.</p>
-<p><strong>Decisions.</strong> Keep immutable applied policy snapshots and quoted evidence for the supported refund-guarantee and escalation checks. Persist Bolna ingestion receipts and fail visibly when configured storage is unavailable. Automatic STT comparisons are labeled as estimated transcript disagreement. Synthetic demo scenarios are kept separate from real calls and aggregate metrics.</p>
-<p><strong>Current status.</strong> The latest work is pushed on feat/voicescope-reliability-stt-demo at f661ef0, with seven successful CI jobs checked on 21 November 2026. It is a development candidate. The default main branch and current Vercel production deployment remain on the older baseline. The public frontend still presents the earlier Runs interface.</p>
+<p><strong>Implementation.</strong> FastAPI accepts audio, attributed text, and call webhooks. The pipeline combines speaker attribution, configured policy checks, retrieved context from local FastEmbed/SQLite indexes, and model analysis. A Next.js interface links exact-quote findings to transcript turns.</p>
+<p><strong>The hard part.</strong> Uncertainty must survive the pipeline: inferred speakers keep their provenance, refund-completion claims need action evidence, and STT rates are withheld when a human-verified reference or timing alignment is missing.</p>
+<p><strong>Limits.</strong> Policy findings are limited to supported refund-guarantee and escalation checks. A lack of matches does not show that a call was compliant.</p>
 </div>
 </details>
 </article>
@@ -114,15 +117,12 @@
 <details>
 <summary>Engineering notes</summary>
 <div class="notes">
-<p>Project-specific AI assistants with document search, tools, and configurable model providers.</p>
 <p>Built the React chat interface and FastAPI backend around project-specific prompts, conversations, and knowledge bases. Document retrieval uses pgvector, and assistants can call calculator, document-search, and web-search tools. Responses and tool updates stream over SSE; provider fallback handles unavailable models.</p>
 <p class="meta">Python · FastAPI · SQLAlchemy · PostgreSQL · pgvector · JWT · React · TypeScript · Docker</p>
 <p><strong>The decision.</strong> Enforce project access, retrieval scope, tool limits, and token accounting on the server.</p>
-<p><strong>Context.</strong> Open Agent is a multi-tenant chatbot platform built around a practical question: how do you let different projects use capable language models without losing control of prompts, tools, data, or spend? Each project has its own system prompt and knowledge base. The platform has configurable model providers, calculator and search tools, document-grounded answers, streamed output, and configurable session and weekly token budgets.</p>
-<p><strong>Implementation.</strong> A React and TypeScript frontend talks to a FastAPI backend. SQLAlchemy persists users, projects, conversations, messages, usage, and uploaded documents in PostgreSQL. Document chunks are embedded into pgvector with project-scoped retrieval. Chat responses stream to the browser over Server-Sent Events, including tool and provider updates, while Docker packages the application for deployment.</p>
-<p><strong>Engineering challenge.</strong> The hard part is coordinating several failure-prone boundaries in one request: authentication, tenant ownership, retrieval, model selection, tool execution, and streaming. A model can return malformed tool arguments, a provider can fail mid-conversation, or a user can exhaust a budget while a stream is active. The server therefore owns project access and token accounting instead of trusting the client, and the tool-calling loop is bounded so a model cannot run forever.</p>
-<p><strong>Decisions.</strong> Keep provider integration behind one interface so the same conversation can fall back across models when a provider is unavailable. Filter RAG retrieval by project ID and enforce ownership checks on the server. These implementation checks still need deployment-specific tenant-isolation testing. Use SSE for incremental output because chat is unidirectional from server to browser and does not need a heavier WebSocket protocol. Keep the tool loop and usage limits on the server, where they can be validated and enforced consistently.</p>
-<p><strong>Current status.</strong> Open Agent works end to end as a multi-tenant AI platform: projects, conversations, JWT authentication, pgvector-backed RAG, calculator/document/web tools, provider fallback, SSE token streaming, and rolling token-budget metering. The repository includes automated tests and links to a public demo. This source audit does not establish the demo’s current reliability or a complete tenant-security guarantee.</p>
+<p><strong>Implementation.</strong> A React/TypeScript frontend talks to FastAPI. SQLAlchemy persists data in PostgreSQL, and document chunks are embedded in pgvector with project-scoped retrieval. Responses and tool or provider updates stream over SSE.</p>
+<p><strong>The hard part.</strong> One request crosses authentication, tenant ownership, retrieval, provider choice, tools, and streaming, so the server owns project access and token accounting, and the tool-calling loop is bounded.</p>
+<p><strong>Limits.</strong> Includes automated tests and a public demo. Deployment-specific tenant-isolation testing is still needed.</p>
 </div>
 </details>
 </article>
@@ -135,15 +135,12 @@
 <details>
 <summary>Engineering notes</summary>
 <div class="notes">
-<p>Generate MCP tools from API specs, then evaluate and repair them.</p>
 <p>A generated tool with a vague description fails at agent runtime. MCP Foundry rewrites ambiguous descriptions with an LLM, evaluates each tool against a live agent on an isolated Prism mock, and auto-repairs failures for up to 3 rounds across direct, rephrased, edge-case, and adversarial prompts. Survivors register into Codex's MCP config with a pass/fail scorecard. Built at the OpenAI Build Week Hackathon.</p>
 <p class="meta">Python · FastAPI · OpenAPI · provider adapters · Prism · FastMCP</p>
 <p><strong>The decision.</strong> Evaluate generated tools on an isolated API mock and cap repair attempts at three rounds.</p>
-<p><strong>Context.</strong> MCP servers give coding agents new tools, and OpenAPI specs describe existing APIs. Bridging the two by hand is slow; generating blindly is worse, because a generated tool with an ambiguous description or broken behavior fails at agent runtime. MCP Foundry, built during the OpenAI Build Week Hackathon in July 2026, is a self-verifying OpenAPI-to-MCP server generator. The generation flow includes behavioral evaluation before registration.</p>
-<p><strong>Implementation.</strong> The generator parses supported OpenAPI specifications and produces MCP server tooling. An LLM pass rewrites ambiguous tool descriptions before anything is evaluated. Evaluation runs every generated tool against a live agent on an isolated Prism mock; the reviewed evaluation pipeline uses that mock as its target. Failing tools enter an auto-repair loop: repair, re-test, repeat, for up to 3 rounds against four prompt classes: direct, rephrased, edge-case, and adversarial. Tools that survive are registered into Codex's MCP config with a transparent pass/fail scorecard. The stack is Python, FastAPI, OpenAPI, provider adapters, Prism, and FastMCP.</p>
-<p><strong>Engineering challenge.</strong> Evaluation needs an agent to evaluate against, so every tool check runs a live agent, which means the mock environment has to be isolated, or verification becomes the hazard. Auto-repair needs a stopping condition, bounded here at 3 rounds. And the test surface has to be adversarial enough to be worth the loop: direct, rephrased, edge-case, and adversarial prompts, not a single happy path.</p>
-<p><strong>Decisions.</strong> Rewrite descriptions with an LLM before testing: ambiguous descriptions are a defect class you can fix upstream. Evaluate against a live agent on an isolated Prism mock instead of static checks, because tool quality is behavior, not syntax. Bound repair at 3 rounds across four prompt classes so the loop terminates. Gate registration on the scorecard, so Codex's MCP config only receives tools that passed.</p>
-<p><strong>Current status.</strong> MCP Foundry produces MCP tooling and a scorecard from an API specification. Passing mock-based evaluation does not establish compatibility with every production service. Every generated tool is evaluated against a live agent across direct, rephrased, edge-case, and adversarial prompts before it can register. Built and demoed during OpenAI Build Week; the demo is public on YouTube.</p>
+<p><strong>Implementation.</strong> An LLM pass rewrites ambiguous tool descriptions from the parsed OpenAPI spec. A live agent then tests each tool on an isolated Prism mock, and failures are repaired for up to three rounds across direct, rephrased, edge-case, and adversarial prompts. Passing tools register into Codex's MCP config with a scorecard.</p>
+<p><strong>The hard part.</strong> Verification must not become the hazard: a live agent needs an isolated mock, repair needs a stopping condition (three rounds), and the prompts must go beyond the happy path.</p>
+<p><strong>Limits.</strong> Mock-based evaluation does not establish compatibility with every production API.</p>
 </div>
 </details>
 </article>
@@ -153,23 +150,20 @@
 <article id="project-strivo" data-project="strivo">
 <h3>Eazytag · Full Stack Developer</h3>
 <p class="meta">10/2025 – Present · Bengaluru, India</p>
-<p>Full-stack contributions across Angular, Java 21 with Micronaut, and MongoDB. Recent merged work spans reporting, staff operations, tenant isolation, and membership correctness.</p>
-<ul><li>Contributed revenue-category comparisons and Finance drilldowns, plus fixes for payment fees missing from collection reporting.</li>
-<li>Added staff follow-up counts and access attribution, native dashboard follow-up navigation, and biometric connectivity alerts with admin notifications.</li>
-<li>Fixed gym-scoped product search and booking-history access, atomic waitlist admission, and stale responses in booking dialogs.</li>
-<li>Preserved usage and approval rules during membership upgrades, transfer and refund state, personal-information edits, and enquiry-creator sales attribution.</li></ul>
+<p>Strivo serves 50+ gym businesses across about 100 gyms and 3,000+ members. Full-stack contributions across Angular, Java 21 with Micronaut, and MongoDB. Recent merged work spans membership lifecycle, reporting, staff operations, and tenant isolation.</p>
+<ul><li>Built a guided membership-extension flow: dates lock after sale, each extension keeps a history and an optional fee, and non-admin roles route through admin approval.</li>
+<li>Added a per-package setting that locks terms during membership creation for non-admin staff, enforced on the server, and let members covered by a shared or family membership buy their own PT and add-ons.</li>
+<li>Reworked the at-risk member report and Not visited notifications around each member's latest recorded visit, alongside Finance drilldowns, staff follow-up counts, access attribution, and biometric connectivity alerts.</li>
+<li>Kept tenant and membership rules intact: gym-scoped product search and booking history, atomic waitlist admission, and upgrade, transfer, refund, and sales-attribution handling across existing data.</li></ul>
 <details>
 <summary>Engineering notes</summary>
 <div class="notes">
-<p>Multi-tenant gym SaaS covering memberships, reporting, staff workflows, and biometric alerts.</p>
-<p>My recent merged contributions cover revenue-category comparisons and Finance drilldowns, staff follow-up counts and access attribution, native follow-up navigation, and biometric outage notifications. Membership work preserves upgrade usage, refund/session integrity, transfer type, and sales attribution. Tenant-isolation fixes scope product search and booking history to the current gym. These changes were merged into the development branch; production deployment was not independently verified in this audit.</p>
+<p>I work on Strivo at Eazytag. Recent merged work: guided membership extensions with fees, history, and admin approval; package-level creation locks; PT purchases on shared and family memberships; attendance-driven at-risk reports and notification audiences; Finance drilldowns; staff follow-ups and access attribution; biometric connectivity alerts; and gym-scoped search and booking history.</p>
 <p class="meta">Angular · Java 21 · Micronaut · MongoDB · Change Streams</p>
 <p><strong>The decision.</strong> Keep tenant scope and membership invariants on the server, and make reporting and staff actions traceable.</p>
-<p><strong>Context.</strong> Strivo is the multi-tenant gym SaaS platform I work on at Eazytag. Recent work crosses finance reporting, staff follow-ups, biometric device visibility, and membership lifecycle behavior.</p>
-<p><strong>Implementation.</strong> Angular interfaces connect native follow-up queues, Finance drilldowns, and staff-activity views to Java 21/Micronaut services and MongoDB. Server-side tenant scope protects product search and booking history, while waitlist admission and membership transitions retain shared invariants.</p>
-<p><strong>Engineering challenge.</strong> Reports must reconcile category totals with their drilldowns, device alerts must distinguish connectivity states, and upgrades and transfers must preserve usage, approval, refund, and sales-attribution rules across existing data.</p>
-<p><strong>Decisions.</strong> Use native operational lists for dashboard follow-ups, explicit access attribution for staff reporting, gym-scoped database queries, and regression coverage for concurrent waitlist admission and legacy membership state. The work includes shared review contributions; the audit traces Shivam-authored commits within those PRs.</p>
-<p><strong>Current status.</strong> A November source audit verified authored commits in merged development-branch PRs for reporting, staff activity, biometric alerts, tenant isolation, and membership fixes. Production deployment and customer-impact metrics were not independently verified. Weekly on-call remains supplied employment context.</p>
+<p><strong>Implementation.</strong> Angular interfaces for extensions, Finance drilldowns, follow-ups, and staff activity sit on Java 21/Micronaut services and MongoDB. Tenant scope, approval routing, and membership rules are enforced server-side, including the package creation lock and extension approvals.</p>
+<p><strong>The hard part.</strong> Totals must reconcile with their drilldowns, and upgrades, transfers, extensions, and refunds must keep usage, approval, and sales-attribution rules intact across existing data.</p>
+<p><strong>Limits.</strong> Delivered through shared team PRs that include collaborators' review changes.</p>
 </div>
 </details>
 </article>
@@ -184,10 +178,8 @@
 <details>
 <summary>Engineering notes</summary>
 <div class="notes">
-<p>Hybrid DSP and LLM call-audio classification with calibration and cost reporting.</p>
 <p>Nine fields — tone, noise type and severity, quality, overlap, silence — classified by a hybrid DSP + LLM pipeline that measures under $0.001/min at 85% field-match accuracy against 56% for DSP alone. A login-gated dashboard handles batch ZIP upload, cost tracking, and CSV/JSON export. The accuracy figure is a calibration measurement over three labeled calls.</p>
 <p class="meta">Python · Groq (Whisper + LLM) · librosa · Silero VAD (ONNX) · FastAPI · React</p>
-
 </div>
 </details>
 </article>
@@ -200,10 +192,8 @@
 <details>
 <summary>Engineering notes</summary>
 <div class="notes">
-<p>An OpenCode plugin for real terminals and persistent process control.</p>
 <p>Agent shells run a command and wait; development needs persistent servers, REPLs, and TTY programs. Nine tools open native terminal windows, auto-detect the project's run command across 15+ stacks, and manage background sessions — start, poll logs, send input, kill the whole process tree. Process cleanup is best-effort and depends on the operating system and terminal setup. Published to npm under MIT.</p>
 <p class="meta">TypeScript · Node · Bun · OpenCode Plugins · macOS · Windows · Linux</p>
-
 </div>
 </details>
 </article>
@@ -216,10 +206,8 @@
 <details>
 <summary>Engineering notes</summary>
 <div class="notes">
-<p>An offline push-to-talk voice layer for terminal coding agents.</p>
 <p>Terminal agents are read, not heard. voicecli holds Ctrl+Space to record, transcribes locally with faster-whisper, and types the text into whichever CLI has focus. A background watcher tails each agent's session store — Claude Code and Codex CLI JSONL, OpenCode's SQLite database — and speaks new assistant messages back through Piper TTS. The core loop runs locally after model setup, using a supported desktop environment, with no cloud STT key.</p>
 <p class="meta">Python · faster-whisper · xdotool · Piper TTS · SQLite</p>
-
 </div>
 </details>
 </article>
@@ -227,16 +215,15 @@
 <section id="open-source" aria-labelledby="open-source-title">
 <h2 id="open-source-title">Open source</h2>
 <ul class="contributions">
-<li><p><strong>Eclipse JKube</strong><br>GitHub shows 27 authored pull requests and 18 merged in Eclipse JKube, checked on 21 November 2026, including AssertJ and Mockito test modernization.</p>
+<li><p><strong>Eclipse JKube</strong><br>27 authored pull requests, 18 of them merged, in Eclipse JKube, including AssertJ and Mockito test modernization.</p>
 <p class="project-links"><a href="https://github.com/eclipse-jkube/jkube">GitHub</a></p></li>
-<li><p><strong>OpenMetadata</strong><br>Submitted frontend Roles search (PR #27602), Greenplum DDL extraction (#27445), and Databricks lineage (#27648). All three PRs were closed and unmerged when checked on 21 November 2026.</p>
-<p class="project-links"><a href="https://github.com/open-metadata/OpenMetadata/pull/27602">PR #27602</a> · <a href="https://github.com/open-metadata">Organization</a></p></li>
-<li><p><strong>Jira CI/CD Status Panel</strong><br>A Forge/React Jira issue panel that fetches GitHub Actions status, commit information, and recent runs. The repository uses fixed demo configuration; ForgeQuest participation is profile-provided.</p>
+<li><p><strong>Jira CI/CD Status Panel</strong><br>A Forge/React Jira issue panel that shows GitHub Actions status, commit information, and recent runs, using fixed demo configuration.</p>
 <p class="project-links"><a href="https://github.com/ShivamChavan01/jira-cicd-panel">GitHub</a></p></li>
 <li><p><strong>supabase-lingo</strong><br>Published an npm package for a real-time, PostgreSQL event-driven translation pipeline, built for the Lingo.dev Hackathon.</p>
 <p class="project-links"><a href="https://www.npmjs.com/package/supabase-lingo">npm</a> · <a href="https://youtu.be/03hsGuhBdzQ">Demo</a> · <a href="https://github.com/ShivamChavan01/supabase-lingo">GitHub</a></p></li>
 </ul>
 </section>
+<div id="recent-activity-root"></div>
 <section id="education" aria-labelledby="education-title">
 <h2 id="education-title">Education</h2>
 <p class="meta">08/2020 – 06/2023 · B.E. ELECTRONICS AND COMMUNICATION · BIET, DAVANGERE · CGPA 7.5</p>
@@ -247,7 +234,7 @@
 <p><a href="mailto:shivamrc189@gmail.com">shivamrc189@gmail.com</a> · <a href="https://cal.com/shivamchavan">Book a call</a></p>
 </section>
 <details class="ask-dock">
-<summary>Ask about Shivam</summary>
+<summary>Ask about my work</summary>
 <form id="ask" action="/api/ask" method="post">
 <label for="ask-question">Ask about my work</label>
 <div class="ask-row"><input id="ask-question" name="question" type="text" maxlength="500" required placeholder="Projects, skills or experience…" aria-describedby="ask-note"><button type="submit">Ask</button></div>
@@ -255,6 +242,6 @@
 </form>
 </details>
 </main>
-<footer><a href="#top">Back to top</a></footer>
+<footer><a href="#top">Back to top</a> · Last updated December 2026</footer>
 </body>
 </html>

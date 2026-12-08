@@ -1,7 +1,7 @@
 /**
  * Single source of truth for all site copy and links.
  * Copy is grounded in docs/CONTENT_STRATEGY.md / docs/FACTS.md; the Strivo
- * implementation details follow the repository audit in BASERESUME.
+ * implementation details follow the project repository.
  * Implementers import from here — never hardcode facts or links in JSX.
  */
 
@@ -13,7 +13,7 @@ export type SiteLink = {
 
 export const site = {
   name: "Shivam Chavan",
-  title: "Full Stack Engineer",
+  title: "Full-stack engineer",
   location: "Bengaluru, India",
   email: "shivamrc189@gmail.com",
   resume:
@@ -39,12 +39,12 @@ export const nav = {
 } as const;
 
 export const hero = {
-  eyebrow: "SHIVAM CHAVAN · FULL STACK ENGINEER",
+  eyebrow: "SHIVAM CHAVAN · FULL-STACK ENGINEER",
   headline: "I build production systems and AI infrastructure.",
   sub: "I work across voice AI observability, multi-tenant SaaS, and LLM tooling, from Angular frontends to event-driven backend systems.",
   metaRail: [
     "BENGALURU, INDIA",
-    "FULL STACK ENGINEER",
+    "FULL-STACK ENGINEER",
     "FOCUS: AGENTIC AI · VOICE AI · MULTI-TENANT SAAS",
     "PYTHON · JAVA 21 · TYPESCRIPT",
   ],
@@ -61,7 +61,7 @@ export const sectionIntros = {
   experience:
     "One role, one platform. Features owned end to end, on-call included.",
   openSource:
-    "Contributions to other people's codebases: merged PRs in Eclipse JKube, submitted work in OpenMetadata, plus Atlassian and npm.",
+    "Contributions to other people's codebases: merged PRs in Eclipse JKube, plus Atlassian and npm.",
   contact: "No forms. Email is fastest.",
 } as const;
 
@@ -88,7 +88,7 @@ export const work: WorkEntry[] = [
     "name": "Cutroom",
     "year": "2026",
     "descriptor": "Versioned browser video editing with brief-grounded proposals and merge review.",
-    "summary": "A browser-editor prototype with alternate cuts, three-way timeline merges, and explicit conflict review. The November release adds brief-grounded Assistant proposals, local gain-match suggestions, synchronized multitrack playback, and full-resolution source editing copies. IndexedDB and OPFS restore local work with stale-tab overwrite protection. Timeline delivery uses interchange files. Rendered-sequence export and live collaboration remain unimplemented.",
+    "summary": "A browser video editor with alternate cuts, three-way timeline merges, and explicit conflict review. Brief-grounded Assistant proposals are previewed before Apply. Share links let others play and compare chosen cuts and their history. Also: local gain-match suggestions, synchronized multitrack playback, and full-resolution source editing copies. IndexedDB and OPFS restore local work with stale-tab overwrite protection. Timeline delivery uses OTIO, FCPXML, EDL, or native JSON.",
     "stack": [
       "TypeScript",
       "React",
@@ -128,9 +128,9 @@ export const work: WorkEntry[] = [
     "slug": "voicescope",
     "index": "01",
     "name": "VoiceScope",
-    "year": "2026 · active development",
+    "year": "2026",
     "descriptor": "Voice AI observability through evidence-linked post-call analysis and STT review.",
-    "summary": "Voice AI observability for post-call inspection using transcripts, original audio, policy findings, and evaluator checks. The latest pushed development branch adds quote-linked Calls review, versioned refund and escalation checks, STT reference comparison, persistent Bolna ingestion receipts, and SQLite/FastEmbed retrieval. Its CI passes, while the public demo still runs the older main baseline. Automatic STT comparisons are labeled as transcript disagreement, and uncertain findings remain reviewable.",
+    "summary": "Voice AI observability for post-call inspection using transcripts, original audio, policy findings, and evaluator checks. The latest code adds quote-linked Calls review, versioned refund and escalation checks, STT reference comparison, persistent Bolna ingestion receipts, and SQLite/FastEmbed retrieval. Automatic STT comparisons are labeled as transcript disagreement, and uncertain findings remain reviewable.",
     "stack": [
       "Python",
       "FastAPI",
@@ -144,7 +144,7 @@ export const work: WorkEntry[] = [
     "spec": [
       "Evidence-linked call review",
       "Policy and STT diagnostics",
-      "Pushed development branch"
+      "Versioned refund and escalation checks"
     ],
     "links": [
       {
@@ -153,7 +153,7 @@ export const work: WorkEntry[] = [
         "external": true
       },
       {
-        "label": "Live",
+        "label": "Live demo",
         "href": "https://voice-scope.vercel.app/runs",
         "external": true
       },
@@ -205,7 +205,7 @@ export const work: WorkEntry[] = [
     "year": "10/2025 – Present",
     "current": true,
     "descriptor": "Multi-tenant gym SaaS covering memberships, reporting, staff workflows, and biometric alerts.",
-    "summary": "My recent merged contributions cover revenue-category comparisons and Finance drilldowns, staff follow-up counts and access attribution, native follow-up navigation, and biometric outage notifications. Membership work preserves upgrade usage, refund/session integrity, transfer type, and sales attribution. Tenant-isolation fixes scope product search and booking history to the current gym. These changes were merged into the development branch; production deployment was not independently verified in this audit.",
+    "summary": "I work on Strivo at Eazytag. Recent merged work: guided membership extensions with fees, history, and admin approval; package-level creation locks; PT purchases on shared and family memberships; attendance-driven at-risk reports and notification audiences; Finance drilldowns; staff follow-ups and access attribution; biometric connectivity alerts; and gym-scoped search and booking history.",
     "stack": [
       "Angular",
       "Java 21",
@@ -362,12 +362,12 @@ export const experience = {
   "dates": "10/2025 – Present",
   "location": "Bengaluru, India",
   "current": true,
-  "framing": "Full-stack contributions across Angular, Java 21 with Micronaut, and MongoDB. Recent merged work spans reporting, staff operations, tenant isolation, and membership correctness.",
+  "framing": "Strivo serves 50+ gym businesses across about 100 gyms and 3,000+ members. Full-stack contributions across Angular, Java 21 with Micronaut, and MongoDB. Recent merged work spans membership lifecycle, reporting, staff operations, and tenant isolation.",
   "bullets": [
-    "Contributed revenue-category comparisons and Finance drilldowns, plus fixes for payment fees missing from collection reporting.",
-    "Added staff follow-up counts and access attribution, native dashboard follow-up navigation, and biometric connectivity alerts with admin notifications.",
-    "Fixed gym-scoped product search and booking-history access, atomic waitlist admission, and stale responses in booking dialogs.",
-    "Preserved usage and approval rules during membership upgrades, transfer and refund state, personal-information edits, and enquiry-creator sales attribution."
+    "Built a guided membership-extension flow: dates lock after sale, each extension keeps a history and an optional fee, and non-admin roles route through admin approval.",
+    "Added a per-package setting that locks terms during membership creation for non-admin staff, enforced on the server, and let members covered by a shared or family membership buy their own PT and add-ons.",
+    "Reworked the at-risk member report and Not visited notifications around each member's latest recorded visit, alongside Finance drilldowns, staff follow-up counts, access attribution, and biometric connectivity alerts.",
+    "Kept tenant and membership rules intact: gym-scoped product search and booking history, atomic waitlist admission, and upgrade, transfer, refund, and sales-attribution handling across existing data."
   ]
 } as const;
 
@@ -389,8 +389,8 @@ export const openSource: OpenSourceEntry[] = [
     org: "Eclipse Foundation",
     period: "07/2024 – 11/2024",
     description:
-      "GitHub shows 27 authored pull requests and 18 merged in Eclipse JKube, checked on 21 November 2026, including AssertJ and Mockito test modernization.",
-    meta: "ECLIPSE FOUNDATION · 07/2024 – 11/2024 · 27 AUTHORED · 18 MERGED PRS CHECKED 2026-11-21 · ASSERTJ + MOCKITO",
+      "27 authored pull requests, 18 of them merged, in Eclipse JKube, including AssertJ and Mockito test modernization.",
+    meta: "ECLIPSE FOUNDATION · 07/2024 – 11/2024 · 27 AUTHORED · 18 MERGED · ASSERTJ + MOCKITO",
     links: [
       {
         label: "GitHub",
@@ -400,28 +400,10 @@ export const openSource: OpenSourceEntry[] = [
     ],
   },
   {
-    name: "OpenMetadata",
-    description:
-      "Submitted frontend Roles search (PR #27602), Greenplum DDL extraction (#27445), and Databricks lineage (#27648). All three PRs were closed and unmerged when checked on 21 November 2026.",
-    meta: "PR #27602 · ANT DESIGN TYPEAHEAD · ROLES ENTITY SEARCH · GREENPLUM DDL + DATABRICKS LINEAGE",
-    links: [
-      {
-        label: "PR #27602",
-        href: "https://github.com/open-metadata/OpenMetadata/pull/27602",
-        external: true,
-      },
-      {
-        label: "Organization",
-        href: "https://github.com/open-metadata",
-        external: true,
-      },
-    ],
-  },
-  {
     name: "Jira CI/CD Status Panel",
     description:
-      "A Forge/React Jira issue panel that fetches GitHub Actions status, commit information, and recent runs. The repository uses fixed demo configuration; ForgeQuest participation is profile-provided.",
-    meta: "ATLASSIAN FORGE · GITHUB ACTIONS IN JIRA · SOURCE REVIEWED 2026-11-21",
+      "A Forge/React Jira issue panel that shows GitHub Actions status, commit information, and recent runs, using fixed demo configuration.",
+    meta: "ATLASSIAN FORGE · GITHUB ACTIONS IN JIRA",
     links: [{ label: "GitHub", href: "https://github.com/ShivamChavan01/jira-cicd-panel", external: true }],
   },
   {
@@ -444,6 +426,6 @@ export const openSource: OpenSourceEntry[] = [
 export const contact = {
   closing:
     "I build production systems and take the on-call for them. If that's useful to you, email is the fastest route.",
-  colophon: "Shivam Chavan · Full Stack Engineer · Bengaluru, India · 2026",
+  colophon: "Shivam Chavan · Full-stack engineer · Bengaluru, India",
   buildNote: "NEXT.JS + TAILWIND · POSTHOG ANALYTICS",
 } as const;

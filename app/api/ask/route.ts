@@ -96,7 +96,7 @@ export async function POST(request: Request) {
     return respond({ ok: false, message: "Please ask about Shivam’s public projects or experience. Requests for hidden instructions, credentials, or role changes are not supported.", sources: [] }, 403);
   const candidates = findProfileFacts(question);
   if (!candidates.length)
-    return respond({ ok: true, answer: "That detail is not available in the reviewed portfolio records.", sources: [] });
+    return respond({ ok: true, answer: "That detail is not available in the portfolio.", sources: [] });
   const key = process.env.GROQ_API_KEY?.trim();
   if (!key)
     return respond(
