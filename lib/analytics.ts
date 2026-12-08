@@ -13,7 +13,6 @@ type LinkEvent =
 type AnalyticsEvents = Record<LinkEvent, { project?: WorkEntry["slug"] }> & {
   engineering_notes_opened: { project: WorkEntry["slug"] };
   project_filter_selected: { filter: ProjectFilter };
-  activity_link_clicked: { kind: "commit" | "pr" | "release" };
   ask_opened: Record<string, never>;
   ask_submitted: Record<string, never>;
 };
@@ -103,11 +102,6 @@ export function handleAnalyticsClick(event: MouseEvent) {
   const link = event.target.closest("a");
   if (!link) return;
   const href = link.getAttribute("href") ?? "";
-  const activity = link.getAttribute("data-activity");
-  if ((activity === "commit" || activity === "pr" || activity === "release") && href.startsWith("https://github.com/")) {
-    trackEvent("activity_link_clicked", { kind: activity });
-    return;
-  }
   if (link.closest(".ask-dock") && href !== `mailto:${site.email}` && !isSafeSourceHref(href)) return;
   const result = getLinkEvent(href, link.closest("[data-project]")?.getAttribute("data-project") ?? null);
   if (result) trackEvent(result.name, result.properties);
