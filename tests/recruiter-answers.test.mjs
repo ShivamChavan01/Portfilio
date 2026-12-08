@@ -97,7 +97,7 @@ test('engineering assessments include positive evidence and concrete areas to im
   assert.match(result.answer,/Cutroom is a prototype/);
   assert.match(result.answer,/three calibration calls/);
   assert.match(result.answer,/broader evaluations/);
-  assert.match(result.answer,/supplied Eazytag résumé/);
+  assert.match(result.answer,/Eazytag résumé/);
   assert.ok(result.sources.some(s=>s.href.includes('/cutroom/blob/')));
   assert.ok(result.sources.some(s=>s.href.includes('/autoace-voice-tone-classifier/blob/')));
  }

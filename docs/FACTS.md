@@ -1,4 +1,5 @@
-> **Current audit: 2026-11-04.** The evidence review in [fact-audit-2026-11-04.md](research/fact-audit-2026-11-04.md) supersedes older verification labels and claims below. Résumé, education, employment scale and hackathon participation remain profile-provided unless an independent source is explicitly recorded. The AI uses only `lib/profile-facts.ts`; it does not ingest this historical document as evidence.
+> **Current audit: 2026-12-09.** The [December evidence refresh](research/fact-audit-2026-12-09.md) supersedes older project descriptions and contribution status below; the [21 November](research/fact-audit-2026-11-21.md) and [4 November](research/fact-audit-2026-11-04.md) audits remain historical evidence for unchanged source. Education, weekly on-call, and hackathon participation come from the résumé unless a source states otherwise. The AI uses `lib/profile-facts.ts`; it does not ingest this historical document as evidence.
+> **Strivo scale (supplied by Shivam, 2026-12-09):** 50+ tenants (gym businesses), about 100 gyms, 3,000+ members. These supersede earlier "100+ gyms / 60+ tenants" and "50+ gyms / 10+ tenants" figures.
 
 # Portfolio fact base — Shivam Chavan
 
@@ -25,7 +26,7 @@ Full Stack Engineer with deep Python experience building production-grade agenti
 ## Experience
 
 ### Full Stack Developer — Eazytag (Strivo SaaS Platform) · 10/2025 – Present · Bengaluru, India
-- Owned features end to end across the full stack — Angular frontends, Java 21 and Micronaut backends, MongoDB data layers, and MongoDB change-stream event pipelines; shipped production code for **100+ gyms and 60+ tenants**.
+- Owned features end to end across the full stack — Angular frontends, Java 21 and Micronaut backends, MongoDB data layers, and MongoDB change-stream event pipelines; shipped production code for **50+ tenants, about 100 gyms, and 3,000+ members**.
 - Ran **weekly on-call support** directly with client engineering teams — led product demos, resolved production issues and client-reported queries in real time; technical point of contact between product and customer.
 - Translated gym operator workflows into a **consolidated health scoring engine with alert tiers**; automated a manual weekly review into a nightly pipeline. `[UNVERIFIED: an earlier draft claimed a 40% reduction in reporting overhead and incidents. That figure is in no resume version and could not be evidenced. Do not republish without proof.]`
 - Engineered a **class booking platform** covering slot scheduling, recurring series, waitlist promotion, biometric check-in, and full session deduction/refund lifecycle, designed for correctness under concurrent writes; integrated third-party APIs (WhatsApp, PDF, GST invoicing) with retry logic. `[UNVERIFIED by external evidence: previously claimed 1,400+ passing tests and 99%+ uptime. Private repo; confirm or drop before publishing.]`

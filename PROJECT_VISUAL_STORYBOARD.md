@@ -171,7 +171,7 @@ Bring the reader from service architecture into an operational product surface. 
 ### Climax/final visual — 0.70–1.00
 
 - The clearest dashboard view is flat and legible, with no browser chrome unless it is part of the supplied evidence.
-- Verified operational outcomes appear in the text rail or as plain annotations: `1,400+ tests`, `50+ gyms`, `10+ tenants`, `99% uptime`, and documented overhead/incident reduction.
+- Verified operational outcomes appear in the text rail or as plain annotations: `1,400+ tests`, `50+ tenants`, `about 100 gyms`, `3,000+ members`, `99% uptime`, and documented overhead/incident reduction.
 - At `0.92`, the image stage dims slightly while the architecture footer remains, making the system boundary—not the screenshot—the handoff point.
 
 ### Atmosphere

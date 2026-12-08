@@ -137,7 +137,7 @@ Rules: primary button navigates in-page; secondary buttons are plain text links,
 > `Angular · Java 21 · Micronaut · MongoDB · Change Streams`
 
 **Spec row (mono):**
-> `100+ gyms · 60+ tenants`
+> `about 100 gyms · 50+ tenants`
 
 `[CORRECTED 2026-10-15: this block previously said "React · Java 17 · Spring Boot · MongoDB · Kafka" and the spec row read "1,400+ tests · 50+ gyms · 10+ tenants · 99%+ uptime · −40% overhead & incidents". The stack now matches the shipped site (lib/case-studies.ts). The gym/tenant counts were stale. The test count, uptime, and 40% figures appear in no resume version and could not be evidenced — do not republish them without proof.]`
 
@@ -239,7 +239,7 @@ MCP Foundry works end to end: spec in, verified MCP server out, scorecard attach
 ### 6.3 Strivo (Eazytag)
 
 **CONTEXT**
-Strivo is Eazytag's multi-tenant SaaS platform for gyms, running across 100+ gyms grouped under 60+ tenants. Two problems dominate the domain. Class booking is concurrency-heavy: slot scheduling, recurring series, waitlist promotion, biometric check-in, and a full session deduction/refund lifecycle all touch the same state. And gym operators were running a manual weekly review to understand facility health. I joined as Full Stack Developer in October 2025 and own features across the entire stack.
+Strivo is Eazytag's multi-tenant SaaS platform for gyms, running across about 100 gyms grouped under 50+ tenants, serving 3,000+ members. Two problems dominate the domain. Class booking is concurrency-heavy: slot scheduling, recurring series, waitlist promotion, biometric check-in, and a full session deduction/refund lifecycle all touch the same state. And gym operators were running a manual weekly review to understand facility health. I joined as Full Stack Developer in October 2025 and own features across the entire stack.
 
 **ARCHITECTURE**
 Angular on the frontend; Java 21 and Micronaut behind it; MongoDB as the data layer, with Change Streams broadcasting updates across instances. The consolidated health scoring engine with alert tiers runs as a nightly pipeline, replacing the manual weekly review. Third-party APIs — WhatsApp, PDF, GST invoicing — sit behind integration layers with retry logic.
@@ -251,7 +251,7 @@ Concurrent writes are the core difficulty: two members booking the last slot, a 
 Treat tests as the specification: correctness under concurrent writes is enforced by the suite, not by hope. Automate the review: the manual weekly process became a nightly health-scoring pipeline with alert tiers. Put retries at the third-party boundary so WhatsApp, PDF, and GST invoicing failures don't surface as platform incidents. Use MongoDB Change Streams to broadcast updates across instances without adding a separate message broker.
 
 **RESULT**
-Production code across 100+ gyms and 60+ tenants. Full test coverage on the booking platform, with third-party integrations behind retry logic. The health scoring engine replaced the manual weekly review with a nightly pipeline. And weekly on-call with client engineering teams — leading product demos, resolving production issues in real time, as the technical point of contact between product and customer.
+Production code across about 100 gyms and 50+ tenants (3,000+ members). Full test coverage on the booking platform, with third-party integrations behind retry logic. The health scoring engine replaced the manual weekly review with a nightly pipeline. And weekly on-call with client engineering teams — leading product demos, resolving production issues in real time, as the technical point of contact between product and customer.
 
 ---
 
@@ -264,7 +264,7 @@ Framing line (render beneath the title, above the bullets):
 > Features owned end to end, then defended weekly in front of client engineering teams.
 
 Bullets (outcome-led, each carries a real metric):
-- Shipped production code across the full stack — Angular frontends, Java 21 and Micronaut backends, MongoDB data layers with Change Streams — for **100+ gyms and 60+ tenants**.
+- Shipped production code across the full stack — Angular frontends, Java 21 and Micronaut backends, MongoDB data layers with Change Streams — for **50+ tenants, about 100 gyms, and 3,000+ members**.
 - Engineered a class booking platform covering slot scheduling, recurring series, waitlist promotion, biometric check-in, and the full session deduction/refund lifecycle — designed for correctness under concurrent writes.
 - Fixed a money-pipeline bug where transfer, freeze, and settlement fees never reached collection reports; added a payment-category model and dual-writes so fees surface in reporting.
 - Translated gym operator workflows into a consolidated health scoring engine with alert tiers, automating a manual weekly review into a nightly pipeline.
@@ -344,7 +344,7 @@ Link: `Demo` → https://youtu.be/03hsGuhBdzQ
 1. **Sentence length.** Prose sentences run 8–18 words. One longer sentence per paragraph is allowed; never two in a row.
 2. **Verb-first.** Bullets start with a verb in past tense ("Engineered", "Integrated", "Translated"). Never "Responsible for", "Worked on", "Helped with".
 3. **No exclamation marks.** Anywhere. Ever.
-4. **Metric formatting.** Metrics always carry their unit and live in mono spec rows: `25 LLMs`, `6 platform integrations`, `311 tests`, `100+ gyms`, `60+ tenants`, `9 fields`. Transitions use an arrow: `830MB → 85MB`. Comparisons use "vs": `85% vs 56%`, `< $0.001/min vs $0.003 ceiling`. Separators inside a row are middots: `·`. `[2026-10-15: examples refreshed to verified figures (311 tests is the VoiceScope repo's own count). The previous examples 1,400+ tests, 50+ gyms, 10+ tenants, 99%+ uptime, −60% flaky CI, −40% overhead & incidents, and +30% delivery are unsupported and must not be reused. "300+ tests" for VoiceScope remains valid.]`
+4. **Metric formatting.** Metrics always carry their unit and live in mono spec rows: `25 LLMs`, `6 platform integrations`, `311 tests`, `about 100 gyms`, `3,000+ members`, `50+ tenants`, `9 fields`. Transitions use an arrow: `830MB → 85MB`. Comparisons use "vs": `85% vs 56%`, `< $0.001/min vs $0.003 ceiling`. Separators inside a row are middots: `·`. `[2026-10-15: examples refreshed to verified figures (311 tests is the VoiceScope repo's own count). The previous examples 1,400+ tests, 50+ gyms, 10+ tenants, 99%+ uptime, −60% flaky CI, −40% overhead & incidents, and +30% delivery are unsupported and must not be reused. "300+ tests" for VoiceScope remains valid.]`
 5. **Capitalization.** Section eyebrows are mono, uppercase: `SELECTED WORK`, `EXPERIENCE`, `OPEN SOURCE`, `CONTACT`. Headlines and prose are sentence case. No Title Case anywhere.
 6. **Mono-label usage.** Dates, metrics, stack lists, metadata rows, and the footer small print render in the monospace face. Narrative prose never goes in mono.
 7. **Name technologies precisely.** "Java 21", "Micronaut", "Silero VAD (ONNX)", "Codex/GPT-5.6" — abbreviate nothing beyond how FACTS.md writes it.

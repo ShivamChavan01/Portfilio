@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { RecentActivity } from "@/components/recent-activity";
 
 // Use the reviewed HTML itself so the published homepage and the standalone copy stay in sync.
 export default function Home() {
@@ -11,6 +12,7 @@ export default function Home() {
     <>
       <style dangerouslySetInnerHTML={{ __html: style }} />
       <div dangerouslySetInnerHTML={{ __html: body }} />
+      <RecentActivity />
     </>
   );
 }

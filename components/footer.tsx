@@ -58,6 +58,7 @@ export default function Footer() {
         <span>
           © {new Date().getFullYear()} {site.name}
         </span>
+        <span>Last updated December 2026</span>
         <a href="#main">Back to top ↑</a>
       </div>
     </footer>

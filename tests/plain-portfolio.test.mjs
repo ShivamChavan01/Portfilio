@@ -34,8 +34,9 @@ test("plain portfolio retains project evidence and contact destinations", () => 
   assert.ok(html.includes(escape(experience.framing)));
   for (const entry of work) {
     assert.ok(html.includes(`id="project-${entry.slug}"`));
-    assert.ok(html.includes(escape(entry.descriptor)));
     assert.ok(html.includes(escape(entry.summary)));
+    // The notes must not repeat the one-line blurb shown above them.
+    assert.ok(!html.includes(`<p>${escape(entry.descriptor)}</p>`), entry.slug);
     for (const link of entry.links)
       assert.ok(html.includes(`href="${escape(link.href)}"`));
   }
@@ -56,7 +57,7 @@ test("VoiceScope is presented as voice AI observability", () => {
   const { approvedFacts } = require("../lib/profile-facts.ts");
   assert.match(entry.descriptor, /voice AI observability/i);
   assert.match(entry.descriptor, /post-call analysis and STT review/i);
-  assert.ok(html.includes(escape(entry.descriptor)));
+  assert.match(html.match(/id="project-voicescope"[\s\S]*?<\/article>/)[0], /Voice AI observability/);
   assert.match(approvedFacts.find((fact) => fact.id === "voicescope.overview").text, /voice AI observability/i);
 });
 
@@ -81,10 +82,21 @@ test("readers can ask a question without JavaScript or putting it in the URL", (
   const form = html.match(/<form id="ask"[\s\S]*?<\/form>/)[0];
   assert.match(html, /<nav[^>]*>.*href="#ask">Ask<\/a>.*<\/nav>/);
   assert.ok(html.indexOf(form) > html.lastIndexOf('</section>'));
-  assert.match(html, /<details class="ask-dock">\s*<summary>Ask about Shivam<\/summary>\s*<form id="ask"/);
+  assert.match(html, /<details class="ask-dock">\s*<summary>Ask about my work<\/summary>\s*<form id="ask"/);
   assert.match(form, /placeholder="Projects, skills or experience…"/);
   assert.match(form, /action="\/api\/ask" method="post"/);
   assert.match(form, /<label for="ask-question">Ask about my work<\/label>/);
   assert.match(form, /id="ask-question" name="question"/);
   assert.match(form, /<button type="submit">Ask<\/button>/);
+});
+
+test("public page carries no audit wording, stale check dates or duplicate caveats", () => {
+  const visible = html.replace(/<style>[\s\S]*?<\/style>/, "");
+  assert.doesNotMatch(visible, /\baudit|profile-provided|supplied (?:employment|résumé)|was not rerun|not independently|checked (?:on )?\d|reviewed source/i);
+  assert.doesNotMatch(visible, /OpenMetadata/);
+  assert.match(visible, /Last updated December 2026/);
+  assert.equal((visible.match(/runs an earlier version/g) || []).length, 1);
+  assert.equal((visible.match(/Ask about (?:Shivam|my work)/g) || []).length, 2);
+  assert.equal((visible.match(/Built (?:and demoed )?(?:at|during) (?:the )?OpenAI Build Week/g) || []).length, 1);
+  assert.equal((visible.match(/Rendered-sequence export and live collaboration/g) || []).length, 1);
 });
