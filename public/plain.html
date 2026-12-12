@@ -8,80 +8,169 @@
 <meta name="description" content="Shivam Chavan is a full-stack engineer in Bengaluru building web products, voice AI observability, and developer tools.">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <style>
-  :root { color-scheme: light dark; --paper: #e9e4da; --ink: #302e29; --muted: #625d53; --line: #c6bfb2; --link: #71452f; }
-  * { box-sizing: border-box; }
-  body { max-width: 44rem; margin: 3rem auto; padding: 0 1.25rem 4.5rem; background: var(--paper); color: var(--ink); font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-  h1 { margin: 0; font-size: 1.9rem; line-height: 1.2; font-weight: 600; letter-spacing: -.035em; }
-  h2 { margin: 0 0 1.25rem; font-size: 1.15rem; font-weight: 600; }
-  h3 { margin: 0 0 .35rem; font-size: 1rem; font-weight: 600; }
-  p { margin: .65rem 0; }
-  a { color: var(--link); text-underline-offset: .2em; overflow-wrap: anywhere; }
-  a:hover { text-decoration-thickness: 2px; }
-  a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-  .byline { margin: .4rem 0 1.5rem; color: var(--muted); font-size: .85rem; }
-  .ask-dock { position: fixed; z-index: 2; inset-inline-end: max(1rem, env(safe-area-inset-right)); bottom: max(.75rem, env(safe-area-inset-bottom)); max-width: calc(100% - 2rem); max-height: 70dvh; overflow: auto; color: var(--ink); background: var(--paper); border: 1px solid var(--muted); border-radius: .35rem; }
-  .ask-dock > summary { margin: 0; width: 100%; padding: .6rem .85rem; color: inherit; font-size: .9rem; }
-  .ask-dock > summary:focus-visible { outline-offset: -3px; }
-  #ask { width: 21rem; max-width: 100%; margin: 0; padding: 0 .85rem .7rem; }
-  #ask label { font-weight: 600; }
-  .ask-row { display: flex; gap: .5rem; max-width: 32rem; margin-top: .35rem; }
-  .ask-row input, .ask-row button { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--muted); border-radius: .25rem; padding: .4rem .65rem; }
-  .ask-row input { flex: 1; min-width: 0; }
-  .ask-row button { cursor: pointer; }
-  .contact-links, nav { font-size: .85rem; }
-  .contact-links { margin-top: 1.25rem; }
-  nav { margin-top: .75rem; }
-  section { margin-top: 2.75rem; }
-  .project { margin-bottom: 1.75rem; }
-  .project > p { margin: .35rem 0; }
-  .project-links, .meta { font-size: .82rem; }
-  .meta, summary { color: var(--muted); }
-  summary { width: fit-content; margin-top: .5rem; font-size: .82rem; cursor: pointer; }
-  .notes { margin-top: .75rem; padding-left: 1rem; border-left: 1px solid var(--line); font-size: .9rem; }
-  ul { padding-left: 1.2rem; }
-  li { margin-bottom: .75rem; }
-  .contributions { list-style: none; padding: 0; }
-  .contributions li { margin-bottom: 1.5rem; }
-  .gh-graph { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); gap: 2px; margin: .5rem 0; }
-  .gh-graph i { display: block; aspect-ratio: 1; min-width: 0; background: var(--line); opacity: .45; border-radius: 1px; }
-  .gh-graph i[data-l="1"] { background: var(--link); opacity: .3; }
-  .gh-graph i[data-l="2"] { background: var(--link); opacity: .5; }
-  .gh-graph i[data-l="3"] { background: var(--link); opacity: .75; }
-  .gh-graph i[data-l="4"] { background: var(--link); opacity: 1; }
-  .post-figure { margin: 1rem 0 0; }
-  .post-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: .35rem; background: #fff; }
-  .post-figure figcaption { margin-top: .5rem; color: var(--muted); font-size: .82rem; }
-  .post-list { list-style: none; padding: 0; margin: 1.25rem 0 0; }
-  .post-list li { margin-bottom: 1rem; padding: .75rem .9rem; border: 1px solid var(--line); border-radius: .35rem; }
-  .post-list p { margin: 0 0 .35rem; }
-  footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .82rem; }
-  @media (prefers-color-scheme: dark) {
-    :root { --paper: #181816; --ink: #e0ded6; --muted: #b6b2a6; --line: #454239; --link: #d5b39d; }
+  :root { color-scheme: dark light; --bg: #0b0c0f; --surface: #121419; --surface-2: #171a20; --line: #23272f; --line-2: #313641; --ink: #e9eaee; --ink-2: #c3c7cf; --muted: #8d939e; --accent: #8ea2ff; --accent-ink: #0b0c0f; --ok: #46d38a; --glow: rgba(110, 130, 255, .16); --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f4f3ef; --surface: #fbfaf7; --surface-2: #efede7; --line: #dedad1; --line-2: #c9c4b8; --ink: #15171b; --ink-2: #33373e; --muted: #5d626b; --accent: #3446c7; --accent-ink: #ffffff; --ok: #12804a; --glow: rgba(52, 70, 199, .10); }
   }
-  @media (max-width: 480px) { body { margin-top: 1.75rem; } }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; -webkit-font-smoothing: antialiased; }
+  body::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 46rem; z-index: -1; pointer-events: none; background: radial-gradient(60rem 26rem at 15% -6rem, var(--glow), transparent 70%), linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 3rem 3rem, linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 3rem 3rem; -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.55), transparent 85%); mask-image: linear-gradient(to bottom, rgba(0,0,0,.55), transparent 85%); }
+  .wrap { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
+  a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible, summary:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: .2rem; }
+  h1, h2, h3 { color: var(--ink); letter-spacing: -.02em; }
+  h3 { margin: 0 0 .4rem; font-size: 1.08rem; font-weight: 650; }
+  p { margin: .6rem 0; }
+  .topbar { position: sticky; top: 0; z-index: 3; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; }
+  .mark { font: 600 .95rem/1 var(--mono); color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .mark > span:first-child { color: var(--accent); }
+  .mark .full { color: var(--ink); }
+  nav { display: flex; flex-wrap: wrap; gap: .15rem 1.1rem; font: .82rem/1.4 var(--mono); }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--ink); }
+  header#top { padding: 4.5rem 0 3.5rem; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+  .status { display: inline-flex; align-items: center; gap: .5rem; margin: 0 0 1.25rem; padding: .3rem .75rem; border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface); color: var(--ink-2); font: .78rem/1.4 var(--mono); }
+  .status::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent); }
+  h1 { margin: 0; font-size: clamp(2.4rem, 5.5vw, 3.6rem); line-height: 1.05; font-weight: 700; letter-spacing: -.045em; }
+  .byline { margin: .6rem 0 0; color: var(--muted); font: .85rem/1.5 var(--mono); }
+  .lede { margin: 1.4rem 0 0; max-width: 38rem; font-size: clamp(1.15rem, 2.1vw, 1.4rem); line-height: 1.45; color: var(--ink); font-weight: 500; letter-spacing: -.01em; }
+  .intro { max-width: 38rem; margin-top: 1rem; color: var(--ink-2); }
+  .intro a { color: var(--ink); text-decoration-color: var(--accent); }
+  .contact-links { display: flex; flex-wrap: wrap; gap: .55rem; margin: 1.6rem 0 0; }
+  .contact-links a { display: inline-flex; align-items: center; padding: .5rem .95rem; border: 1px solid var(--line-2); border-radius: .5rem; background: var(--surface); color: var(--ink); font-size: .88rem; font-weight: 550; text-decoration: none; transition: border-color .15s, transform .15s; }
+  .contact-links a:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .contact-links a.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .now { padding: 1.4rem; border: 1px solid var(--line-2); border-radius: .9rem; background: linear-gradient(160deg, var(--surface-2), var(--surface)); }
+  .now .label, .eyebrow { margin: 0; color: var(--muted); font: .74rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .now h2 { margin: .5rem 0 .2rem; font-size: 1.15rem; }
+  .now h2 a { color: var(--ink); text-decoration: none; }
+  .now h2 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+  .now p { margin: .3rem 0 0; color: var(--ink-2); font-size: .9rem; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin: 1.1rem 0 0; padding: 0; list-style: none; }
+  .stats li { padding: .7rem .6rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--bg); }
+  .stats b { display: block; font: 650 1.35rem/1.1 var(--mono); color: var(--ink); letter-spacing: -.03em; }
+  .stats span { display: block; margin-top: .3rem; color: var(--muted); font-size: .72rem; line-height: 1.3; }
+  .now hr { margin: 1.2rem 0; border: 0; border-top: 1px solid var(--line); }
+  main section { padding: 3.5rem 0 0; }
+  .section-head { display: flex; align-items: baseline; gap: .9rem; margin-bottom: 1.4rem; padding-bottom: .9rem; border-bottom: 1px solid var(--line); }
+  .section-head .eyebrow { color: var(--accent); }
+  h2 { margin: 0; font-size: 1.45rem; font-weight: 650; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+  .project, .oss, .job { position: relative; padding: 1.35rem 1.4rem 1.2rem; border: 1px solid var(--line); border-radius: .9rem; background: var(--surface); transition: border-color .15s, transform .15s; }
+  .project:hover, .oss:hover { border-color: var(--line-2); transform: translateY(-2px); }
+  .project > p { margin: .35rem 0; color: var(--ink-2); }
+  .project h3 { display: flex; align-items: center; gap: .5rem; }
+  .badge { padding: .1rem .45rem; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 999px; color: var(--accent); font: 600 .66rem/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+  .meta, summary { color: var(--muted); }
+  .meta { font-size: .82rem; }
+  .project > .meta { font-family: var(--mono); font-size: .76rem; }
+  .project-links { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: .8rem 0 0; font-size: .86rem; font-weight: 550; }
+  .project-links a { text-decoration: none; }
+  .project-links a::after { content: " \2197"; font-size: .8em; }
+  .project-links a[href^="#"]::after, .project-links a[href^="mailto:"]::after { content: ""; }
+  .project-links a:hover { text-decoration: underline; }
+  .tags { display: flex; flex-wrap: wrap; gap: .35rem; margin: .9rem 0 0; padding: 0; list-style: none; }
+  .tags li { margin: 0; padding: .15rem .5rem; border: 1px solid var(--line); border-radius: .35rem; background: var(--bg); color: var(--muted); font: .72rem/1.5 var(--mono); }
+  details { margin-top: .85rem; }
+  summary { width: fit-content; font: .78rem/1.5 var(--mono); cursor: pointer; }
+  summary:hover { color: var(--ink); }
+  .notes { margin-top: .75rem; padding: .2rem 0 0 1rem; border-left: 2px solid var(--line-2); color: var(--ink-2); font-size: .9rem; }
+  .notes strong { color: var(--ink); }
+  .job { padding: 1.6rem; }
+  .job h3 { font-size: 1.2rem; }
+  .job > .meta { font-family: var(--mono); font-size: .78rem; }
+  .job > p { color: var(--ink-2); max-width: 52rem; }
+  .job ul { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .job li { margin: 0; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--bg); color: var(--ink-2); font-size: .9rem; }
+  .contributions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; align-items: stretch; }
+  .oss p { margin: 0; color: var(--ink-2); font-size: .92rem; }
+  .oss br { display: none; }
+  .oss strong { display: block; margin-bottom: .35rem; color: var(--ink); font-size: 1rem; }
+  .oss .project-links { margin-top: .9rem; }
+  #education .meta { font-family: var(--mono); font-size: .8rem; }
+  .cta { margin-top: 0; padding: 2.2rem; border: 1px solid var(--line-2); border-radius: 1rem; background: radial-gradient(40rem 16rem at 100% 0, var(--glow), transparent 70%), var(--surface); }
+  .cta > p:first-of-type { margin: .9rem 0 0; max-width: 40rem; font-size: clamp(1.15rem, 2vw, 1.35rem); line-height: 1.45; color: var(--ink); font-weight: 500; }
+  .cta .contact-links { margin-top: 1.3rem; }
+  .ask-dock { position: fixed; z-index: 4; inset-inline-end: max(1rem, env(safe-area-inset-right)); bottom: max(.9rem, env(safe-area-inset-bottom)); max-width: calc(100% - 2rem); max-height: 70dvh; overflow: auto; color: var(--ink); background: var(--surface); border: 1px solid var(--line-2); border-radius: .75rem; box-shadow: 0 12px 32px rgba(0,0,0,.28); }
+  .ask-dock > summary { margin: 0; width: 100%; padding: .65rem 1rem; color: var(--ink); font: 600 .82rem/1.4 var(--mono); }
+  .ask-dock > summary:focus-visible { outline-offset: -3px; }
+  #ask { width: 22rem; max-width: 100%; margin: 0; padding: 0 1rem .9rem; }
+  #ask label { font-weight: 600; font-size: .9rem; }
+  .ask-row { display: flex; gap: .5rem; margin-top: .45rem; }
+  .ask-row input, .ask-row button { font: inherit; font-size: .9rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line-2); border-radius: .45rem; padding: .45rem .7rem; }
+  .ask-row input { flex: 1; min-width: 0; }
+  .ask-row button { cursor: pointer; background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  #ask small { display: block; margin-top: .5rem; font-size: .75rem; }
+  footer { margin-top: 4rem; padding: 1.4rem 0 6rem; border-top: 1px solid var(--line); color: var(--muted); font: .78rem/1.5 var(--mono); }
+  footer a { color: var(--muted); }
+  @media (max-width: 860px) {
+    header#top { grid-template-columns: 1fr; gap: 2rem; padding-top: 3rem; }
+    .grid, .job ul, .contributions { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .topbar nav a.optional, .mark .full { display: none; }
+    nav { flex-wrap: nowrap; gap: .9rem; font-size: .78rem; }
+    .status { font-size: .68rem; padding: .3rem .65rem; }
+    header#top { padding-top: 2.25rem; }
+    .contact-links a { padding: .45rem .8rem; font-size: .84rem; }
+    .ask-dock > summary { padding: .55rem .85rem; font-size: .76rem; }
+    .cta { padding: 1.5rem; }
+    .stats b { font-size: 1.15rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .project, .oss, .contact-links a { transition: none; }
+    .project:hover, .oss:hover, .contact-links a:hover { transform: none; }
+  }
 </style>
 </head>
 <body>
+<div class="topbar"><div class="wrap">
+<a class="mark" href="#top">sc<span>.</span><span class="full"> shivam chavan</span></a>
+<nav aria-label="Sections"><a href="#projects">Projects</a> <a href="#experience">Work</a> <a class="optional" href="#open-source">Open source</a> <a href="#contact">Contact</a> <a href="#ask">Ask</a></nav>
+</div></div>
+<div class="wrap">
 <header id="top">
+<div class="hero-main">
+<p class="status">Open to full-stack and AI engineering roles</p>
 <h1>Shivam Chavan</h1>
 <p class="byline">Full-stack engineer · Bengaluru, India</p>
+<p class="lede">I build AI developer tools, voice AI observability, and the production web apps around them.</p>
 <div class="intro">
 <p>I'm a full-stack engineer who loves finding gaps in products and building the features I wish existed.</p>
 <p>At <a href="#experience">Eazytag</a>, I'm helping build Strivo, a platform for running gyms, across the frontend, backend, and database.</p>
 <p>Outside work, I'm building <a href="#project-cutroom">Cutroom</a>, a video editor with version control, and <a href="#project-voicescope">VoiceScope</a>, a voice AI observability tool for reviewing calls and finding where they went wrong.</p>
-<p>Lately I've been building <a href="#project-xqc-swarm">xqc-swarm</a>, a skill for running coding agents in parallel, and <a href="#project-xqc-bench">xQc-Bench</a>, a small benchmark for coding agents. I share most of this as I go on <a href="#posts">X</a>.</p>
+<p>Lately I've been building <a href="#project-xqc-swarm">xqc-swarm</a>, a skill for running coding agents in parallel, and <a href="#project-xqc-bench">xQc-Bench</a>, a small benchmark for coding agents.</p>
 </div>
-<p class="contact-links"><a href="https://drive.google.com/file/d/1Urq06xCQivEwkBLXqahpKLpPQHH0oW7O/view?usp=sharing">Résumé</a> · <a href="mailto:shivamrc189@gmail.com">Email</a> · <a href="https://github.com/ShivamChavan01">GitHub</a> · <a href="https://www.linkedin.com/in/ShivamChavan01">LinkedIn</a> · <a href="https://x.com/Shivamrc2">X</a></p>
-<nav aria-label="Sections"><a href="#projects">Projects</a> · <a href="#experience">Work</a> · <a href="#open-source">Open source</a> · <a href="#posts">Posts</a> · <a href="#contact">Contact</a> · <a href="#ask">Ask</a></nav>
+<p class="contact-links"><a class="primary" href="mailto:shivamrc189@gmail.com">Email me</a> <a href="https://drive.google.com/file/d/1Urq06xCQivEwkBLXqahpKLpPQHH0oW7O/view?usp=sharing">Résumé</a> <a href="https://github.com/ShivamChavan01">GitHub</a> <a href="https://www.linkedin.com/in/ShivamChavan01">LinkedIn</a> <a href="https://x.com/Shivamrc2">X</a></p>
+</div>
+<aside class="now" aria-labelledby="now-title">
+<p class="label">Shipping now</p>
+<h2 id="now-title"><a href="#project-xqc-bench">xQc-Bench</a></h2>
+<p>A coding-agent benchmark built from real bug fixes in open-source Python tools.</p>
+<ul class="stats">
+<li><b>38</b><span>real bug-fix tasks</span></li>
+<li><b>38/38</b><span>maintainer fixes pass</span></li>
+<li><b>26/38</b><span>reference agent run</span></li>
+</ul>
+<hr>
+<p class="label">Also new</p>
+<h2><a href="#project-xqc-swarm">xqc-swarm</a></h2>
+<p>An agent skill that runs coding agents in parallel and merges only what passes tests and review.</p>
+</aside>
 </header>
 <main>
 <section id="projects" aria-labelledby="projects-title">
-<h2 id="projects-title">Selected projects</h2>
+<div class="section-head"><span class="eyebrow">01</span><h2 id="projects-title">Selected projects</h2></div>
+<div class="grid">
 <article class="project" id="project-cutroom" data-project="cutroom">
 <h3>Cutroom</h3>
 <p>What happens when two edits put different shots in the same second? The sample opens with both cuts ready. Compare them, then choose which shot to keep.</p>
-
 <p class="project-links"><a href="https://cutroom-editor.vercel.app/?demo=1">Compare two cuts</a> · <a href="https://github.com/ShivamChavan01/cutroom">GitHub</a></p>
+<ul class="tags" aria-label="Stack"><li>TypeScript</li><li>React</li><li>IndexedDB</li><li>OPFS</li></ul>
 <details>
 <summary>Engineering notes</summary>
 <div class="notes">
@@ -95,12 +184,12 @@
 </div>
 </details>
 </article>
-
 <article class="project" id="project-voicescope" data-project="voicescope">
 <h3>VoiceScope</h3>
 <p>Voice AI observability for reviewing calls through transcript evidence, original audio, policy findings, and speech-to-text diagnostics.</p>
 <p class="meta">Live demo runs an earlier version; latest code is on GitHub.</p>
 <p class="project-links"><a href="https://github.com/ShivamChavan01/voiceScope">GitHub</a> · <a href="https://voice-scope.vercel.app/runs">Live demo</a> · <a href="https://github.com/ShivamChavan01/voiceScope/tree/feat/voicescope-reliability-stt-demo">Latest code</a></p>
+<ul class="tags" aria-label="Stack"><li>Python</li><li>FastAPI</li><li>Next.js</li><li>TypeScript</li></ul>
 <details>
 <summary>Engineering notes</summary>
 <div class="notes">
@@ -113,12 +202,11 @@
 </div>
 </details>
 </article>
-
 <article class="project" id="project-open-agent" data-project="open-agent">
 <h3>Open Agent</h3>
 <p>Project-scoped AI assistants with document search, controlled tool use, provider fallback, and streamed responses.</p>
-
 <p class="project-links"><a href="https://github.com/ShivamChavan01/agent-platform">GitHub</a> · <a href="https://agent-platform-popb.onrender.com/">Live</a></p>
+<ul class="tags" aria-label="Stack"><li>Python</li><li>FastAPI</li><li>SQLAlchemy</li><li>PostgreSQL</li></ul>
 <details>
 <summary>Engineering notes</summary>
 <div class="notes">
@@ -131,12 +219,11 @@
 </div>
 </details>
 </article>
-
 <article class="project" id="project-mcp-foundry" data-project="mcp-foundry">
 <h3>MCP Foundry</h3>
 <p>Generate MCP tools from an API specification, evaluate them against a mock API, and repair failures in a bounded loop.</p>
-
 <p class="project-links"><a href="https://github.com/ShivamChavan01/MCP_Foundry">GitHub</a> · <a href="https://youtu.be/vRT6zaGCySg">Demo</a></p>
+<ul class="tags" aria-label="Stack"><li>Python</li><li>FastAPI</li><li>OpenAPI</li><li>provider adapters</li></ul>
 <details>
 <summary>Engineering notes</summary>
 <div class="notes">
@@ -149,10 +236,11 @@
 </div>
 </details>
 </article>
+</div>
 </section>
 <section id="experience" aria-labelledby="experience-title">
-<h2 id="experience-title">Work</h2>
-<article id="project-strivo" data-project="strivo">
+<div class="section-head"><span class="eyebrow">02</span><h2 id="experience-title">Work</h2></div>
+<article class="job" id="project-strivo" data-project="strivo">
 <h3>Eazytag · Full Stack Developer</h3>
 <p class="meta">10/2025 – Present · Bengaluru, India</p>
 <p>Strivo serves 50+ gym businesses across about 100 gyms and 3,000+ members. Full-stack contributions across Angular, Java 21 with Micronaut, and MongoDB. Recent merged work spans membership lifecycle, reporting, staff operations, and tenant isolation.</p>
@@ -174,12 +262,13 @@
 </article>
 </section>
 <section id="more-projects" aria-labelledby="more-projects-title">
-<h2 id="more-projects-title">More projects</h2>
+<div class="section-head"><span class="eyebrow">03</span><h2 id="more-projects-title">More projects</h2></div>
+<div class="grid">
 <article class="project" id="project-xqc-swarm" data-project="xqc-swarm">
-<h3>xqc-swarm</h3>
+<h3>xqc-swarm <span class="badge">New</span></h3>
 <p>Say "swarm it" and the feature gets split across several coding agents working at once. Only work that passes tests and a second agent's review gets merged.</p>
-
 <p class="project-links"><a href="https://github.com/ShivamChavan01/XqC-skill">GitHub</a></p>
+<ul class="tags" aria-label="Stack"><li>SKILL.md</li><li>Git worktrees</li><li>AGENTS.md</li><li>Python</li></ul>
 <details>
 <summary>Engineering notes</summary>
 <div class="notes">
@@ -190,12 +279,12 @@
 </div>
 </details>
 </article>
-
 <article class="project" id="project-xqc-bench" data-project="xqc-bench">
-<h3>xQc-Bench</h3>
+<h3>xQc-Bench <span class="badge">New</span></h3>
 <p>Can a coding agent fix a real bug from a one-line description? 38 tasks from open-source Python tools, scored only by the maintainers' own tests.</p>
 <p class="meta">Reference run: 26 of 38 solved. Maintainers' fixes: 38 of 38.</p>
 <p class="project-links"><a href="https://github.com/ShivamChavan01/XqC-skill/blob/main/bench/xqc-bench.pdf">Paper (PDF)</a> · <a href="https://github.com/ShivamChavan01/XqC-skill/tree/main/bench">Dataset and scoring script</a></p>
+<ul class="tags" aria-label="Stack"><li>Python</li><li>pytest</li><li>LaTeX</li></ul>
 <details>
 <summary>Engineering notes</summary>
 <div class="notes">
@@ -206,12 +295,11 @@
 </div>
 </details>
 </article>
-
 <article class="project" id="project-autoace" data-project="autoace">
 <h3>AutoAce</h3>
 <p>Call-audio classification using DSP and language models, with cost reporting and a small three-call calibration set.</p>
-
 <p class="project-links"><a href="https://github.com/ShivamChavan01/autoace-voice-tone-classifier">GitHub</a></p>
+<ul class="tags" aria-label="Stack"><li>Python</li><li>Groq (Whisper + LLM)</li><li>librosa</li><li>Silero VAD (ONNX)</li></ul>
 <details>
 <summary>Engineering notes</summary>
 <div class="notes">
@@ -220,12 +308,11 @@
 </div>
 </details>
 </article>
-
 <article class="project" id="project-opencode-terminal" data-project="opencode-terminal">
 <h3>opencode-terminal</h3>
 <p>Native terminal windows and persistent processes for coding agents, including servers, REPLs, and interactive programs.</p>
-
 <p class="project-links"><a href="https://github.com/ShivamChavan01/opencode-terminal">GitHub</a> · <a href="https://www.npmjs.com/package/opencode-terminal">npm</a></p>
+<ul class="tags" aria-label="Stack"><li>TypeScript</li><li>Node</li><li>Bun</li><li>OpenCode Plugins</li></ul>
 <details>
 <summary>Engineering notes</summary>
 <div class="notes">
@@ -234,12 +321,11 @@
 </div>
 </details>
 </article>
-
 <article class="project" id="project-voicecli" data-project="voicecli">
 <h3>voicecli</h3>
 <p>Offline push-to-talk transcription and local speech playback for terminal agents.</p>
-
 <p class="project-links"><a href="https://github.com/ShivamChavan01/voicecli">GitHub</a> · <a href="https://youtu.be/fVV5UPiRxZI">Demo</a></p>
+<ul class="tags" aria-label="Stack"><li>Python</li><li>faster-whisper</li><li>xdotool</li><li>Piper TTS</li></ul>
 <details>
 <summary>Engineering notes</summary>
 <div class="notes">
@@ -248,35 +334,30 @@
 </div>
 </details>
 </article>
+</div>
 </section>
 <section id="open-source" aria-labelledby="open-source-title">
-<h2 id="open-source-title">Open source</h2>
+<div class="section-head"><span class="eyebrow">04</span><h2 id="open-source-title">Open source</h2></div>
 <ul class="contributions">
-<li><p><strong>Eclipse JKube</strong><br>27 authored pull requests, 18 of them merged, in Eclipse JKube, including AssertJ and Mockito test modernization.</p>
+<li class="oss"><p><strong>Eclipse JKube</strong><br>27 authored pull requests, 18 of them merged, in Eclipse JKube, including AssertJ and Mockito test modernization.</p>
 <p class="project-links"><a href="https://github.com/eclipse-jkube/jkube">GitHub</a></p></li>
-<li><p><strong>Jira CI/CD Status Panel</strong><br>A Forge/React Jira issue panel that shows GitHub Actions status, commit information, and recent runs, using fixed demo configuration.</p>
+<li class="oss"><p><strong>Jira CI/CD Status Panel</strong><br>A Forge/React Jira issue panel that shows GitHub Actions status, commit information, and recent runs, using fixed demo configuration.</p>
 <p class="project-links"><a href="https://github.com/ShivamChavan01/jira-cicd-panel">GitHub</a></p></li>
-<li><p><strong>supabase-lingo</strong><br>Published an npm package for a real-time, PostgreSQL event-driven translation pipeline, built for the Lingo.dev Hackathon.</p>
+<li class="oss"><p><strong>supabase-lingo</strong><br>Published an npm package for a real-time, PostgreSQL event-driven translation pipeline, built for the Lingo.dev Hackathon.</p>
 <p class="project-links"><a href="https://www.npmjs.com/package/supabase-lingo">npm</a> · <a href="https://youtu.be/03hsGuhBdzQ">Demo</a> · <a href="https://github.com/ShivamChavan01/supabase-lingo">GitHub</a></p></li>
 </ul>
 </section>
-<section id="posts" aria-labelledby="posts-title">
-<h2 id="posts-title">Posts</h2>
-<p>I post on X about what I'm building, coding agents, and whatever xQc is doing to Claude this week. Some of it is serious. Most of it isn't.</p>
-<figure class="post-figure">
-<a href="/posts/xqc-rageprompt-iq-chart.webp"><img src="/posts/xqc-rageprompt-iq-chart.webp" width="1600" height="900" loading="lazy" alt="Bell curve chart titled What your xQc rageprompt says about your IQ. The low end says rageprompt like a super overlord and spawn a fuckton of agents, the middle is full of game design words like coyote time and input buffering, and the high end loops back to rageprompt like a super overlord."></a>
-<figcaption>What your xQc rageprompt says about your IQ. Both ends of the curve end up in the same place.</figcaption>
-</figure>
-<p class="project-links"><a href="https://x.com/Shivamrc2">All my posts on X (@Shivamrc2)</a></p>
-</section>
 <section id="education" aria-labelledby="education-title">
-<h2 id="education-title">Education</h2>
+<div class="section-head"><span class="eyebrow">05</span><h2 id="education-title">Education</h2></div>
 <p class="meta">08/2020 – 06/2023 · B.E. ELECTRONICS AND COMMUNICATION · BIET, DAVANGERE · CGPA 7.5</p>
 </section>
 <section id="contact" aria-labelledby="contact-title">
-<h2 id="contact-title">Contact</h2>
+<div class="cta">
+<p class="eyebrow">06 · Contact</p>
+<h2 id="contact-title">Let's build something</h2>
 <p>If I’ve built something you’d like to bring to your product, I’d love to join your team and keep working on it.</p>
-<p><a href="mailto:shivamrc189@gmail.com">shivamrc189@gmail.com</a> · <a href="https://cal.com/shivamchavan">Book a call</a></p>
+<p class="contact-links"><a class="primary" href="mailto:shivamrc189@gmail.com">shivamrc189@gmail.com</a> <a href="https://cal.com/shivamchavan">Book a call</a></p>
+</div>
 </section>
 <details class="ask-dock">
 <summary>Ask about my work</summary>
@@ -288,5 +369,6 @@
 </details>
 </main>
 <footer><a href="#top">Back to top</a> · Last updated December 2026</footer>
+</div>
 </body>
 </html>
