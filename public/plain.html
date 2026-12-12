@@ -48,6 +48,12 @@
   .gh-graph i[data-l="2"] { background: var(--link); opacity: .5; }
   .gh-graph i[data-l="3"] { background: var(--link); opacity: .75; }
   .gh-graph i[data-l="4"] { background: var(--link); opacity: 1; }
+  .post-figure { margin: 1rem 0 0; }
+  .post-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: .35rem; background: #fff; }
+  .post-figure figcaption { margin-top: .5rem; color: var(--muted); font-size: .82rem; }
+  .post-list { list-style: none; padding: 0; margin: 1.25rem 0 0; }
+  .post-list li { margin-bottom: 1rem; padding: .75rem .9rem; border: 1px solid var(--line); border-radius: .35rem; }
+  .post-list p { margin: 0 0 .35rem; }
   footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .82rem; }
   @media (prefers-color-scheme: dark) {
     :root { --paper: #181816; --ink: #e0ded6; --muted: #b6b2a6; --line: #454239; --link: #d5b39d; }
@@ -63,9 +69,10 @@
 <p>I'm a full-stack engineer who loves finding gaps in products and building the features I wish existed.</p>
 <p>At <a href="#experience">Eazytag</a>, I'm helping build Strivo, a platform for running gyms, across the frontend, backend, and database.</p>
 <p>Outside work, I'm building <a href="#project-cutroom">Cutroom</a>, a video editor with version control, and <a href="#project-voicescope">VoiceScope</a>, a voice AI observability tool for reviewing calls and finding where they went wrong.</p>
+<p>Lately I've been building <a href="#project-xqc-swarm">xqc-swarm</a>, a skill for running coding agents in parallel, and <a href="#project-xqc-bench">xQc-Bench</a>, a small benchmark for coding agents. I share most of this as I go on <a href="#posts">X</a>.</p>
 </div>
-<p class="contact-links"><a href="https://drive.google.com/file/d/1Urq06xCQivEwkBLXqahpKLpPQHH0oW7O/view?usp=sharing">Résumé</a> · <a href="mailto:shivamrc189@gmail.com">Email</a> · <a href="https://github.com/ShivamChavan01">GitHub</a> · <a href="https://www.linkedin.com/in/ShivamChavan01">LinkedIn</a></p>
-<nav aria-label="Sections"><a href="#projects">Projects</a> · <a href="#experience">Work</a> · <a href="#open-source">Open source</a> · <a href="#contact">Contact</a> · <a href="#ask">Ask</a></nav>
+<p class="contact-links"><a href="https://drive.google.com/file/d/1Urq06xCQivEwkBLXqahpKLpPQHH0oW7O/view?usp=sharing">Résumé</a> · <a href="mailto:shivamrc189@gmail.com">Email</a> · <a href="https://github.com/ShivamChavan01">GitHub</a> · <a href="https://www.linkedin.com/in/ShivamChavan01">LinkedIn</a> · <a href="https://x.com/Shivamrc2">X</a></p>
+<nav aria-label="Sections"><a href="#projects">Projects</a> · <a href="#experience">Work</a> · <a href="#open-source">Open source</a> · <a href="#posts">Posts</a> · <a href="#contact">Contact</a> · <a href="#ask">Ask</a></nav>
 </header>
 <main>
 <section id="projects" aria-labelledby="projects-title">
@@ -168,6 +175,38 @@
 </section>
 <section id="more-projects" aria-labelledby="more-projects-title">
 <h2 id="more-projects-title">More projects</h2>
+<article class="project" id="project-xqc-swarm" data-project="xqc-swarm">
+<h3>xqc-swarm</h3>
+<p>Say "swarm it" and the feature gets split across several coding agents working at once. Only work that passes tests and a second agent's review gets merged.</p>
+
+<p class="project-links"><a href="https://github.com/ShivamChavan01/XqC-skill">GitHub</a></p>
+<details>
+<summary>Engineering notes</summary>
+<div class="notes">
+<p>You describe the feature in plain words and the skill splits it across parallel agents, one owner per file, each in its own git worktree. Nothing merges until the build and tests pass, a second agent has reviewed the branch, and the app has booted. It is plain instructions in a SKILL.md file, so it loads in Claude Code, Codex, Cursor, Gemini CLI, and Copilot, and a handover card lets a different model pick the swarm up from the repo. Full runs so far are on Claude Code only, on a small Python game, with agents run one after another.</p>
+<p class="meta">SKILL.md · Git worktrees · AGENTS.md · Python</p>
+<p><strong>Why the name.</strong> xQc's December 2026 streams, where he built a game by yelling at a swarm of Claude agents. They showed how fun swarming is and everything that breaks: agents editing the same files, no git, no tests. The skill keeps the yelling and fixes the rest.</p>
+<p><strong>Limits.</strong> Roblox projects, real parallel subagents, and full swarms on agents other than Claude Code have not been run yet.</p>
+</div>
+</details>
+</article>
+
+<article class="project" id="project-xqc-bench" data-project="xqc-bench">
+<h3>xQc-Bench</h3>
+<p>Can a coding agent fix a real bug from a one-line description? 38 tasks from open-source Python tools, scored only by the maintainers' own tests.</p>
+<p class="meta">Reference run: 26 of 38 solved. Maintainers' fixes: 38 of 38.</p>
+<p class="project-links"><a href="https://github.com/ShivamChavan01/XqC-skill/blob/main/bench/xqc-bench.pdf">Paper (PDF)</a> · <a href="https://github.com/ShivamChavan01/XqC-skill/tree/main/bench">Dataset and scoring script</a></p>
+<details>
+<summary>Engineering notes</summary>
+<div class="notes">
+<p>38 real bug fixes from 10 open-source Python tools, including click, isort, flake8, and pyflakes. An agent gets the repo at the commit before the fix and a one-line problem statement, and only the maintainers' hidden tests decide whether it solved the task. The maintainers' own fixes pass 38 of 38. A frontier coding agent solved 26 of 38 in one attempt. It is a pilot with 38 tasks, so that number checks the harness rather than ranking anything.</p>
+<p class="meta">Python · pytest · LaTeX</p>
+<p><strong>How a task is scored.</strong> The hidden tests have to go from failing to passing, and no test that already passed may break. Nothing the agent says about its own patch counts.</p>
+<p><strong>Limits.</strong> One agent, one attempt, and the same agent helped build the set. Three tasks leaked before they were attempted; without them it is 25 of 35.</p>
+</div>
+</details>
+</article>
+
 <article class="project" id="project-autoace" data-project="autoace">
 <h3>AutoAce</h3>
 <p>Call-audio classification using DSP and language models, with cost reporting and a small three-call calibration set.</p>
@@ -220,6 +259,15 @@
 <li><p><strong>supabase-lingo</strong><br>Published an npm package for a real-time, PostgreSQL event-driven translation pipeline, built for the Lingo.dev Hackathon.</p>
 <p class="project-links"><a href="https://www.npmjs.com/package/supabase-lingo">npm</a> · <a href="https://youtu.be/03hsGuhBdzQ">Demo</a> · <a href="https://github.com/ShivamChavan01/supabase-lingo">GitHub</a></p></li>
 </ul>
+</section>
+<section id="posts" aria-labelledby="posts-title">
+<h2 id="posts-title">Posts</h2>
+<p>I post on X about what I'm building, coding agents, and whatever xQc is doing to Claude this week. Some of it is serious. Most of it isn't.</p>
+<figure class="post-figure">
+<a href="/posts/xqc-rageprompt-iq-chart.webp"><img src="/posts/xqc-rageprompt-iq-chart.webp" width="1600" height="900" loading="lazy" alt="Bell curve chart titled What your xQc rageprompt says about your IQ. The low end says rageprompt like a super overlord and spawn a fuckton of agents, the middle is full of game design words like coyote time and input buffering, and the high end loops back to rageprompt like a super overlord."></a>
+<figcaption>What your xQc rageprompt says about your IQ. Both ends of the curve end up in the same place.</figcaption>
+</figure>
+<p class="project-links"><a href="https://x.com/Shivamrc2">All my posts on X (@Shivamrc2)</a></p>
 </section>
 <section id="education" aria-labelledby="education-title">
 <h2 id="education-title">Education</h2>

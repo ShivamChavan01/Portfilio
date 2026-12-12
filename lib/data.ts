@@ -352,6 +352,53 @@ export const work: WorkEntry[] = [
       { label: "Demo", href: "https://youtu.be/fVV5UPiRxZI", external: true },
     ],
   },
+  {
+    slug: "xqc-swarm",
+    index: "08",
+    name: "xqc-swarm",
+    year: "Dec 2026",
+    descriptor:
+      "An agent skill that runs a swarm of coding agents in parallel, each on its own copy of the code.",
+    summary:
+      "You describe the feature in plain words and the skill splits it across parallel agents, one owner per file, each in its own git worktree. Nothing merges until the build and tests pass, a second agent has reviewed the branch, and the app has booted. It is plain instructions in a SKILL.md file, so it loads in Claude Code, Codex, Cursor, Gemini CLI, and Copilot, and a handover card lets a different model pick the swarm up from the repo. Full runs so far are on Claude Code only, on a small Python game, with agents run one after another.",
+    stack: ["SKILL.md", "Git worktrees", "AGENTS.md", "Python"],
+    spec: [
+      "test-gated merge queue",
+      "model-to-model handover",
+      "tested on Claude Code so far",
+    ],
+    links: [
+      {
+        label: "GitHub",
+        href: "https://github.com/ShivamChavan01/XqC-skill",
+        external: true,
+      },
+    ],
+  },
+  {
+    slug: "xqc-bench",
+    index: "09",
+    name: "xQc-Bench",
+    year: "Dec 2026",
+    descriptor:
+      "A small coding-agent benchmark built from real bug fixes in open-source Python tools.",
+    summary:
+      "38 real bug fixes from 10 open-source Python tools, including click, isort, flake8, and pyflakes. An agent gets the repo at the commit before the fix and a one-line problem statement, and only the maintainers' hidden tests decide whether it solved the task. The maintainers' own fixes pass 38 of 38. A frontier coding agent solved 26 of 38 in one attempt. It is a pilot with 38 tasks, so that number checks the harness rather than ranking anything.",
+    stack: ["Python", "pytest", "LaTeX"],
+    spec: ["38 tasks from 10 repos", "maintainer fixes 38/38", "reference run 26/38"],
+    links: [
+      {
+        label: "Paper (PDF)",
+        href: "https://github.com/ShivamChavan01/XqC-skill/blob/main/bench/xqc-bench.pdf",
+        external: true,
+      },
+      {
+        label: "Dataset and scoring script",
+        href: "https://github.com/ShivamChavan01/XqC-skill/tree/main/bench",
+        external: true,
+      },
+    ],
+  },
 
 ];
 

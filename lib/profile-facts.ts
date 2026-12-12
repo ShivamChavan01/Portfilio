@@ -92,7 +92,7 @@ export const approvedFacts: readonly ProfileFact[] = [
     "topic": "projects",
     "title": "Project directory",
     "keywords": "projects portfolio built build developed work software",
-    "text": "His portfolio includes Cutroom, Open Agent, VoiceScope, MCP Foundry, AutoAce, opencode-terminal, voicecli, and Strivo. Cutroom is actively updated; VoiceScope's latest code is on GitHub while its public demo runs an earlier version.",
+    "text": "His portfolio includes Cutroom, Open Agent, VoiceScope, MCP Foundry, AutoAce, opencode-terminal, voicecli, xqc-swarm, xQc-Bench, and Strivo. Cutroom is actively updated; VoiceScope's latest code is on GitHub while its public demo runs an earlier version.",
     "evidence": [
       {
         "basis": "profile",
@@ -463,6 +463,36 @@ export const approvedFacts: readonly ProfileFact[] = [
         "title": "opencode-terminal · package.json",
         "href": "https://github.com/ShivamChavan01/opencode-terminal/blob/6154fe540c24f83665d95ee6cc6cfc493b9b2dba/package.json",
         "reviewedAt": "2026-11-04"
+      }
+    ]
+  },
+  {
+    "id": "xqc-swarm.overview",
+    "topic": "xqc-swarm",
+    "title": "xqc-swarm",
+    "keywords": "xqc swarm skill agents parallel worktree claude code codex cursor gemini copilot handover agent skill",
+    "text": "xqc-swarm is an agent skill, written as a SKILL.md file, that splits a feature across parallel coding agents, each in its own git worktree, and merges only work that passes build and tests and a second agent's review. It loads in Claude Code, Codex, Cursor, Gemini CLI, and Copilot and includes a handover so another model can continue. Full runs so far are on Claude Code only, on a small Python game, with agents run one after another.",
+    "evidence": [
+      {
+        "basis": "repository",
+        "title": "XqC-skill · README",
+        "href": "https://github.com/ShivamChavan01/XqC-skill/blob/e9e7984f6d5362303daa1c4432c0858301cc6540/README.md",
+        "reviewedAt": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "xqc-bench.overview",
+    "topic": "xqc-bench",
+    "title": "xQc-Bench",
+    "keywords": "xqc bench benchmark coding agent bug fix python swe evaluation paper dataset",
+    "text": "xQc-Bench is a pilot coding-agent benchmark of 38 real bug fixes from 10 open-source Python tools, scored only by the maintainers' hidden tests. The maintainers' fixes pass 38 of 38, and a frontier coding agent solved 26 of 38 in one attempt (25 of 35 without three leaked tasks). With 38 tasks it checks the harness rather than ranking agents. The paper, dataset, and scoring script are public.",
+    "evidence": [
+      {
+        "basis": "repository",
+        "title": "XqC-skill · bench README",
+        "href": "https://github.com/ShivamChavan01/XqC-skill/blob/e9e7984f6d5362303daa1c4432c0858301cc6540/bench/README.md",
+        "reviewedAt": "2026-12-12"
       }
     ]
   },

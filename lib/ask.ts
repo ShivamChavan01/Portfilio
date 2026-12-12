@@ -11,6 +11,8 @@ const topics: [string, RegExp][] = [
   ["autoace", /\bautoace\b/],
   ["opencode-terminal", /\bopencode[ -]terminal\b/],
   ["voicecli", /\bvoicecli\b/],
+  ["xqc-bench", /\bxqc[ -]?bench\b/],
+  ["xqc-swarm", /\bxqc\b(?![ -]?bench)|\bswarms?\b/],
   ["experience", /\beazytag\b|\bstrivo\b/],
   ["oss-jkube", /\bjkube\b|\beclipse\b/],
   ["oss-openmetadata", /\bopenmetadata\b/],
