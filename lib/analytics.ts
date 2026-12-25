@@ -119,7 +119,7 @@ export function handlePortfolioToggle(event: Event) {
 }
 
 export function handlePortfolioSubmit(event: Event) {
-  if (event.target instanceof HTMLFormElement && event.target.id === "ask") {
+  if (event.target instanceof HTMLFormElement && (event.target.id === "ask" || event.target.id === "ask-suggestions")) {
     trackEvent("ask_submitted", {});
   }
 }

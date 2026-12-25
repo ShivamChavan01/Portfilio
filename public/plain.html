@@ -5,178 +5,429 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://shivamchavan.is-a.dev/">
 <title>Shivam Chavan · Full-stack engineer</title>
-<meta name="description" content="Shivam Chavan is a full-stack engineer in Bengaluru building web products, voice AI observability, and developer tools.">
+<meta name="description" content="Full-stack engineer in Bengaluru. Building Strivo at Eazytag, Cutroom (version control for video edits) and VoiceScope (voice AI observability).">
+<meta name="theme-color" content="#e9e4da" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <style>
-  :root { color-scheme: light dark; --paper: #e9e4da; --ink: #302e29; --muted: #625d53; --line: #c6bfb2; --link: #71452f; }
-  * { box-sizing: border-box; }
-  body { max-width: 44rem; margin: 3rem auto; padding: 0 1.25rem 4.5rem; background: var(--paper); color: var(--ink); font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-  h1 { margin: 0; font-size: 1.9rem; line-height: 1.2; font-weight: 600; letter-spacing: -.035em; }
-  h2 { margin: 0 0 1.25rem; font-size: 1.15rem; font-weight: 600; }
-  h3 { margin: 0 0 .35rem; font-size: 1rem; font-weight: 600; }
-  p { margin: .65rem 0; }
-  a { color: var(--link); text-underline-offset: .2em; overflow-wrap: anywhere; }
-  a:hover { text-decoration-thickness: 2px; }
-  a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-  .byline { margin: .4rem 0 1.5rem; color: var(--muted); font-size: .85rem; }
-  .ask-dock { position: fixed; z-index: 2; inset-inline-end: max(1rem, env(safe-area-inset-right)); bottom: max(.75rem, env(safe-area-inset-bottom)); max-width: calc(100% - 2rem); max-height: 70dvh; overflow: auto; color: var(--ink); background: var(--paper); border: 1px solid var(--muted); border-radius: .35rem; }
-  .ask-dock > summary { margin: 0; width: 100%; padding: .6rem .85rem; color: inherit; font-size: .9rem; }
-  .ask-dock > summary:focus-visible { outline-offset: -3px; }
-  #ask { width: 21rem; max-width: 100%; margin: 0; padding: 0 .85rem .7rem; }
-  #ask label { font-weight: 600; }
-  .ask-row { display: flex; gap: .5rem; max-width: 32rem; margin-top: .35rem; }
-  .ask-row input, .ask-row button { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--muted); border-radius: .25rem; padding: .4rem .65rem; }
-  .ask-row input { flex: 1; min-width: 0; }
-  .ask-row button { cursor: pointer; }
-  .contact-links, nav { font-size: .85rem; }
-  .contact-links { margin-top: 1.25rem; }
-  nav { margin-top: .75rem; }
-  section { margin-top: 2.75rem; }
-  .project { margin-bottom: 1.75rem; }
-  .project > p { margin: .35rem 0; }
-  .project-links, .meta { font-size: .82rem; }
-  .meta, summary { color: var(--muted); }
-  summary { width: fit-content; margin-top: .5rem; font-size: .82rem; cursor: pointer; }
-  .notes { margin-top: .75rem; padding-left: 1rem; border-left: 1px solid var(--line); font-size: .9rem; }
-  ul { padding-left: 1.2rem; }
-  li { margin-bottom: .75rem; }
-  .contributions { list-style: none; padding: 0; }
-  .contributions li { margin-bottom: 1.5rem; }
-  .gh-graph { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); gap: 2px; margin: .5rem 0; }
-  .gh-graph i { display: block; aspect-ratio: 1; min-width: 0; background: var(--line); opacity: .45; border-radius: 1px; }
-  .gh-graph i[data-l="1"] { background: var(--link); opacity: .3; }
-  .gh-graph i[data-l="2"] { background: var(--link); opacity: .5; }
-  .gh-graph i[data-l="3"] { background: var(--link); opacity: .75; }
-  .gh-graph i[data-l="4"] { background: var(--link); opacity: 1; }
-  footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .82rem; }
-  @media (prefers-color-scheme: dark) {
-    :root { --paper: #181816; --ink: #e0ded6; --muted: #b6b2a6; --line: #454239; --link: #d5b39d; }
+  /* Type and colour */
+  @font-face {
+    font-family: "Hanken Grotesk";
+    src: url("/fonts/hanken-grotesk.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
   }
-  @media (max-width: 480px) { body { margin-top: 1.75rem; } }
+  :root {
+    color-scheme: light;
+    --paper: #e9e4da;
+    --raised: #f2eee5;
+    --ink: #2c2a25;
+    --muted: #5f5a50;
+    --line: #cdc5b6;
+    --accent: #8a3f26;
+    --thread-1: #a4502e;
+    --thread-2: #7d6248;
+    --thread-3: #b08e68;
+    --shadow: rgb(60 45 25 / .22);
+  }
+  /* The dark palette follows the system unless data-theme says otherwise; the two copies must match. */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --paper: #171614;
+      --raised: #22201d;
+      --ink: #e7e3d9;
+      --muted: #aaa497;
+      --line: #37342e;
+      --accent: #e3a888;
+      --thread-1: #dd8d63;
+      --thread-2: #a3866c;
+      --thread-3: #6d6458;
+      --shadow: rgb(0 0 0 / .5);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #171614;
+    --raised: #22201d;
+    --ink: #e7e3d9;
+    --muted: #aaa497;
+    --line: #37342e;
+    --accent: #e3a888;
+    --thread-1: #dd8d63;
+    --thread-2: #a3866c;
+    --thread-3: #6d6458;
+    --shadow: rgb(0 0 0 / .5);
+  }
+
+  /* Page: one column */
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.0625rem/1.6 "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+    overflow-wrap: break-word;
+  }
+  header, main, footer { max-width: 42.5rem; margin-inline: auto; padding-inline: 1.25rem; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  p { margin: .75rem 0; }
+  a {
+    color: var(--accent);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-underline-offset: .24em;
+  }
+  a:hover { text-decoration-color: currentColor; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: .15rem; }
+  .meta { color: var(--muted); font-size: .9375rem; }
+
+  /* Header */
+  nav { display: flex; flex-wrap: wrap; column-gap: 1.25rem; padding-top: .75rem; font-size: .9rem; font-weight: 500; }
+  nav a { display: inline-flex; align-items: center; min-height: 2.5rem; color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--ink); }
+  h1 { margin: 8.5rem 0 0; font-size: 2.25rem; line-height: 1.15; font-weight: 640; letter-spacing: -.025em; }
+  .byline { margin: .35rem 0 2rem; color: var(--muted); }
+  .intro p:first-child { font-size: 1.25rem; line-height: 1.45; letter-spacing: -.005em; }
+  .intro p + p { margin-top: 1rem; }
+  .contact-links { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.1rem; margin: 1.75rem 0 0; font-size: 1rem; }
+  .contact-links a, .links a { display: inline-flex; align-items: center; min-height: 2.5rem; }
+  .contact-links a:first-child {
+    padding: 0 1.05rem;
+    border-radius: 2rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 560;
+    text-decoration: none;
+  }
+
+  /* Sections */
+  section { margin-top: 5.25rem; }
+  section, article { scroll-margin-top: 1.5rem; }
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    margin: 0 0 1.75rem;
+    color: var(--muted);
+    font-size: .95rem;
+    font-weight: 600;
+  }
+  h2::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+  h3 { margin: 0 0 .4rem; font-size: 1.3rem; line-height: 1.3; font-weight: 620; letter-spacing: -.012em; }
+  h3 + p { margin-top: 0; }
+  .project + .project { margin-top: 3.75rem; }
+  #more-projects .project + .project { margin-top: 2.5rem; }
+  .links { display: flex; flex-wrap: wrap; column-gap: 1.25rem; margin: .5rem 0 0; font-size: 1rem; }
+  .bullets { margin: 1rem 0; padding-left: 1.1rem; }
+  .bullets li { margin-top: .65rem; padding-left: .25rem; }
+  .bullets li::marker { color: var(--muted); }
+
+  /* Project pictures */
+  .shot {
+    display: block;
+    margin: 1.25rem 0 .25rem;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: .7rem;
+    box-shadow: 0 1rem 2rem -1.25rem var(--shadow);
+  }
+  .shot img { display: block; width: 100%; height: auto; }
+
+  /* "How it works" notes */
+  summary { list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  .project summary {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    width: fit-content;
+    min-height: 2.5rem;
+    color: var(--muted);
+    font-size: .9375rem;
+    font-weight: 500;
+  }
+  .project summary::before {
+    content: "";
+    width: .65rem;
+    height: .65rem;
+    background:
+      linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat,
+      linear-gradient(currentColor 0 0) center / 1.5px 100% no-repeat;
+  }
+  .project details[open] > summary::before { background: linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat; }
+  .project summary:hover { color: var(--ink); }
+  .notes { margin: .25rem 0 0; padding-left: 1.15rem; border-left: 1px solid var(--line); font-size: .9688rem; }
+  .notes > :first-child { margin-top: 0; }
+  .notes > :last-child { margin-bottom: 0; }
+  .notes .meta { font-size: .875rem; }
+  .notes strong { font-weight: 620; }
+  .bullets strong { font-weight: 600; }
+
+  /* Open source, education, contact */
+  .contributions { margin: 0; padding: 0; list-style: none; }
+  .contributions li + li { margin-top: 2.25rem; }
+  .contributions h3, #education h3 { font-size: 1.125rem; }
+  #education p { margin: 0; }
+  #education .meta { margin-top: .25rem; }
+  #contact p:first-of-type { margin-top: 0; }
+  .thread-end { height: 11rem; }
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 1rem;
+    padding-bottom: 5.5rem;
+    color: var(--muted);
+    font-size: .875rem;
+  }
+  footer a { display: inline-flex; align-items: center; min-height: 2.5rem; color: inherit; }
+
+  /* Ask dock, fixed bottom right */
+  .ask-dock {
+    position: fixed;
+    z-index: 2;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    background: var(--raised);
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+    box-shadow: 0 .75rem 2rem -.75rem var(--shadow);
+    font-size: .9375rem;
+    line-height: 1.5;
+  }
+  .ask-dock[open] {
+    width: min(24rem, calc(100% - 2rem));
+    max-height: min(75dvh, 36rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border-radius: 1rem;
+  }
+  .ask-dock > summary {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    min-height: 2.75rem;
+    padding: 0 1.1rem;
+    border-radius: inherit;
+    font-weight: 560;
+  }
+  .ask-dock > summary::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); }
+  .ask-dock > summary:focus-visible { outline-offset: -4px; border-radius: inherit; }
+  .ask-dock[open] > summary { position: sticky; top: 0; z-index: 1; min-height: 3.25rem; padding: 0 1rem; background: var(--raised); }
+  .ask-dock[open] > summary::before { display: none; }
+  .ask-dock[open] > summary::after {
+    content: "";
+    width: .85rem;
+    height: .85rem;
+    margin-left: auto;
+    background: var(--muted);
+    clip-path: polygon(10% 0, 50% 40%, 90% 0, 100% 10%, 60% 50%, 100% 90%, 90% 100%, 50% 60%, 10% 100%, 0 90%, 40% 50%, 0 10%);
+  }
+  #ask { margin: 0; padding: 0 1rem; }
+  #ask label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ask-row { display: flex; gap: .5rem; }
+  .ask-dock input, .ask-dock button { font: inherit; color: var(--ink); border: 1px solid var(--line); }
+  .ask-dock input { flex: 1; min-width: 0; min-height: 2.75rem; padding: 0 .75rem; border-radius: .6rem; background: var(--paper); font-size: 1rem; }
+  .ask-dock input::placeholder { color: var(--muted); opacity: 1; }
+  .ask-dock button { cursor: pointer; background: transparent; }
+  .ask-dock button:hover { border-color: var(--muted); }
+  .ask-row button { min-height: 2.75rem; padding: 0 1.1rem; border-color: var(--ink); border-radius: .6rem; background: var(--ink); color: var(--paper); font-weight: 560; }
+  #ask-suggestions { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: .75rem 1rem 0; }
+  #ask-suggestions button { min-height: 2.4rem; padding: 0 .8rem; border-radius: 2rem; font-size: .8438rem; }
+  #ask-note { display: block; padding: .75rem 1rem .9rem; color: var(--muted); font-size: .8125rem; text-wrap: pretty; }
+  .ask-answer:not(:empty) { margin: 0 1rem; padding: .9rem 0 1rem; border-top: 1px solid var(--line); }
+  .ask-answer p { margin: 0 0 .6rem; }
+  .ask-answer p:last-child { margin-bottom: 0; }
+  p.ask-asked { color: var(--muted); font-size: .875rem; font-weight: 560; }
+  p.ask-status { color: var(--muted); }
+  p.ask-text { white-space: pre-line; }
+  p.ask-sources { display: flex; flex-wrap: wrap; column-gap: 1rem; font-size: .8125rem; }
+  p.ask-sources a { display: inline-flex; align-items: center; min-height: 2.25rem; }
+  .ask-dock [aria-busy="true"] { cursor: progress; opacity: .7; }
+
+  /* Small screens */
+  @media (max-width: 600px) {
+    h1 { margin-top: 6.5rem; }
+    section { margin-top: 4rem; }
+    .project + .project { margin-top: 3rem; }
+    .thread-end { height: 9rem; }
+  }
+  @media (max-width: 400px) {
+    nav { justify-content: space-between; column-gap: .5rem; font-size: .875rem; }
+    .contact-links { column-gap: .85rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  @media print {
+    .ask-dock, nav, .thread-end { display: none; }
+    h1 { margin-top: 0; }
+  }
 </style>
 </head>
 <body>
 <header id="top">
+<nav aria-label="Sections"><a href="#projects">Projects</a> <a href="#experience">Work</a> <a href="#open-source">Open source</a> <a href="#contact">Contact</a> <a href="#ask">Ask</a></nav>
 <h1>Shivam Chavan</h1>
 <p class="byline">Full-stack engineer · Bengaluru, India</p>
 <div class="intro">
-<p>I'm a full-stack engineer who loves finding gaps in products and building the features I wish existed.</p>
-<p>At <a href="#experience">Eazytag</a>, I'm helping build Strivo, a platform for running gyms, across the frontend, backend, and database.</p>
-<p>Outside work, I'm building <a href="#project-cutroom">Cutroom</a>, a video editor with version control, and <a href="#project-voicescope">VoiceScope</a>, a voice AI observability tool for reviewing calls and finding where they went wrong.</p>
+<p>I’m a full-stack engineer who loves finding gaps in products and building the features I wish existed.</p>
+<p>At <a href="#experience">Eazytag</a>, I’m helping build Strivo, a platform for running gyms, across the frontend, backend, and database.</p>
+<p>Outside work, I’m building <a href="#project-cutroom">Cutroom</a>, a video editor with version control, and <a href="#project-voicescope">VoiceScope</a>, a voice AI observability tool for reviewing calls and finding where they went wrong.</p>
 </div>
-<p class="contact-links"><a href="https://drive.google.com/file/d/1Urq06xCQivEwkBLXqahpKLpPQHH0oW7O/view?usp=sharing">Résumé</a> · <a href="mailto:shivamrc189@gmail.com">Email</a> · <a href="https://github.com/ShivamChavan01">GitHub</a> · <a href="https://www.linkedin.com/in/ShivamChavan01">LinkedIn</a></p>
-<nav aria-label="Sections"><a href="#projects">Projects</a> · <a href="#experience">Work</a> · <a href="#open-source">Open source</a> · <a href="#contact">Contact</a> · <a href="#ask">Ask</a></nav>
+<p class="contact-links"><a href="https://drive.google.com/file/d/1Urq06xCQivEwkBLXqahpKLpPQHH0oW7O/view?usp=sharing">Résumé</a> <a href="mailto:shivamrc189@gmail.com">Email</a> <a href="https://github.com/ShivamChavan01">GitHub</a> <a href="https://www.linkedin.com/in/ShivamChavan01">LinkedIn</a> <a href="https://x.com/shivamrc2">X</a></p>
 </header>
+
 <main>
 <section id="projects" aria-labelledby="projects-title">
 <h2 id="projects-title">Selected projects</h2>
+
 <article class="project" id="project-cutroom" data-project="cutroom">
 <h3>Cutroom</h3>
-<p>What happens when two edits put different shots in the same second? The sample opens with both cuts ready. Compare them, then choose which shot to keep.</p>
-
-<p class="project-links"><a href="https://cutroom-editor.vercel.app/?demo=1">Compare two cuts</a> · <a href="https://github.com/ShivamChavan01/cutroom">GitHub</a></p>
+<p>Version control for video edits, in the browser. Branch a cut, try something, merge it back. When two edits want different shots in the same second, it shows you the conflict and you pick the one that stays. Share a cut with a link, or render it to MP4.</p>
+<a class="shot" href="https://cutroom-editor.vercel.app/?demo=1">
+<picture>
+<source media="(max-width: 600px)" srcset="/images/cutroom-phone.webp" width="1080" height="652">
+<img src="/images/cutroom.webp" width="1360" height="850" loading="eager" decoding="async" alt="Cutroom’s version graph with a main cut and an alternate, beside a merge conflict where two edits put clips at the same time.">
+</picture>
+</a>
+<p class="links"><a href="https://cutroom-editor.vercel.app/?demo=1">Compare two cuts</a> <a href="https://github.com/ShivamChavan01/cutroom">GitHub</a></p>
 <details>
-<summary>Engineering notes</summary>
+<summary>How it works</summary>
 <div class="notes">
 <p><a href="https://cutroom-editor.vercel.app/">Open your own workspace</a></p>
-<p>A browser video editor with alternate cuts, three-way timeline merges, and explicit conflict review. Brief-grounded Assistant proposals are previewed before Apply. Share links let others play and compare chosen cuts and their history. Also: local gain-match suggestions, synchronized multitrack playback, and full-resolution source editing copies. IndexedDB and OPFS restore local work with stale-tab overwrite protection. Timeline delivery uses OTIO, FCPXML, EDL, or native JSON.</p>
-<p class="meta">TypeScript · React · IndexedDB · OPFS</p>
-<p><strong>The decision.</strong> Show the evidence behind an edit, preview its effect, and reject proposals that worsen required brief constraints.</p>
-<p><strong>Implementation.</strong> A TypeScript engine records undoable timeline operations and merges branches against a common ancestor. Bounded retrieval ties the editing brief to timestamped source notes, and duration, coverage, and ordering checks gate proposals. IndexedDB transactions reject stale-tab overwrites; OPFS keeps media local.</p>
-<p><strong>The hard part.</strong> Sharing without accounts: cuts, history, and footage are published by content hash to private object storage using presigned uploads. Only the creating device can update or stop a link, and recipients' edits stay on their device.</p>
-<p><strong>Limits.</strong> A browser-editor prototype. Rendered-sequence export and live collaboration are not implemented.</p>
+<p>Every cut has a history you can branch and merge, like code. The merge compares both versions with the point where they split and stops for you when two edits claim the same time. The finished cut renders to MP4 in the browser and matches the preview, and nothing is uploaded. Share links let others play and compare chosen cuts and their history. An Assistant can suggest edits based on your brief, and you preview them before applying. It can also prepare full-resolution editing copies for smoother playback, and your work is saved in the browser.</p>
+<p class="meta">TypeScript · React · WebCodecs · IndexedDB · OPFS</p>
+<p><strong>How it’s built.</strong> A TypeScript engine records every edit as an undoable operation and merges branches against their common ancestor. Projects live in IndexedDB and media in OPFS, so footage stays on your machine unless you share a cut, and a stale tab can’t overwrite newer work.</p>
+<p><strong>The hard part.</strong> Sharing without accounts. Cuts, history and footage are stored by content hash in private object storage through presigned uploads, so republishing after a small trim sends only a few KB. Only the device that made a link can change or stop it.</p>
+<p><strong>Limits.</strong> No live collaboration yet, and the Final Cut Pro XML export has a known compatibility issue. About 3,000 automated tests cover the editor and engine.</p>
 </div>
 </details>
 </article>
 
 <article class="project" id="project-voicescope" data-project="voicescope">
 <h3>VoiceScope</h3>
-<p>Voice AI observability for reviewing calls through transcript evidence, original audio, policy findings, and speech-to-text diagnostics.</p>
+<p>Voice AI observability. It catches the moments a voice agent gets a call wrong, like promising a refund policy that doesn’t exist, and links each finding to the transcript.</p>
 <p class="meta">Live demo runs an earlier version; latest code is on GitHub.</p>
-<p class="project-links"><a href="https://github.com/ShivamChavan01/voiceScope">GitHub</a> · <a href="https://voice-scope.vercel.app/runs">Live demo</a> · <a href="https://github.com/ShivamChavan01/voiceScope/tree/feat/voicescope-reliability-stt-demo">Latest code</a></p>
+<a class="shot" href="https://voice-scope.vercel.app/runs">
+<picture>
+<source media="(max-width: 600px)" srcset="/images/voicescope-phone.webp" width="958" height="640">
+<img src="/images/voicescope.webp" width="1360" height="850" loading="lazy" decoding="async" alt="A VoiceScope call transcript where the agent guarantees a same-day refund, under a warning that a hallucination was detected.">
+</picture>
+</a>
+<p class="links"><a href="https://voice-scope.vercel.app/runs">Live demo</a> <a href="https://github.com/ShivamChavan01/voiceScope">GitHub</a> <a href="https://github.com/ShivamChavan01/voiceScope/tree/feat/voicescope-reliability-stt-demo">Latest code</a></p>
 <details>
-<summary>Engineering notes</summary>
+<summary>How it works</summary>
 <div class="notes">
-<p>Voice AI observability for post-call inspection using transcripts, original audio, policy findings, and evaluator checks. The latest code adds quote-linked Calls review, versioned refund and escalation checks, STT reference comparison, persistent Bolna ingestion receipts, and SQLite/FastEmbed retrieval. Automatic STT comparisons are labeled as transcript disagreement, and uncertain findings remain reviewable.</p>
+<p>After a call, VoiceScope reads the transcript, the original audio and your policies, and points to the exact quotes a person should look at. The latest code adds a Calls view with quote-linked findings, versioned refund and escalation checks, speech-to-text comparison against a reference, and local search with SQLite and FastEmbed. When it isn’t sure, it says so and leaves the call for review.</p>
 <p class="meta">Python · FastAPI · Next.js · TypeScript · SQLite · FastEmbed · Deepgram · PostgreSQL</p>
-<p><strong>The decision.</strong> Link findings to call evidence, retain applied policy versions, and withhold STT rates when the reference or alignment is insufficient.</p>
-<p><strong>Implementation.</strong> FastAPI accepts audio, attributed text, and call webhooks. The pipeline combines speaker attribution, configured policy checks, retrieved context from local FastEmbed/SQLite indexes, and model analysis. A Next.js interface links exact-quote findings to transcript turns.</p>
-<p><strong>The hard part.</strong> Uncertainty must survive the pipeline: inferred speakers keep their provenance, refund-completion claims need action evidence, and STT rates are withheld when a human-verified reference or timing alignment is missing.</p>
-<p><strong>Limits.</strong> Policy findings are limited to supported refund-guarantee and escalation checks. A lack of matches does not show that a call was compliant.</p>
+<p><strong>How it’s built.</strong> FastAPI takes in audio, transcripts and call webhooks. The pipeline works out who is speaking, checks the configured policies, pulls in matching context and runs a model over the result. A Next.js interface ties each finding to the turn it came from.</p>
+<p><strong>The hard part.</strong> Keeping uncertainty visible. Guessed speakers stay marked as guesses, a claimed refund needs evidence that it happened, and speech-to-text error rates are held back unless a person has checked the reference.</p>
+<p><strong>Limits.</strong> Policy checks cover refund guarantees and escalations only. A call with no findings isn’t proof that it was compliant.</p>
 </div>
 </details>
 </article>
 
 <article class="project" id="project-open-agent" data-project="open-agent">
 <h3>Open Agent</h3>
-<p>Project-scoped AI assistants with document search, controlled tool use, provider fallback, and streamed responses.</p>
-
-<p class="project-links"><a href="https://github.com/ShivamChavan01/agent-platform">GitHub</a> · <a href="https://agent-platform-popb.onrender.com/">Live</a></p>
+<p>Give each project its own AI assistant. Upload documents and it answers from them, uses tools, streams its replies, and switches to another model if one fails.</p>
+<p class="links"><a href="https://agent-platform-popb.onrender.com/">Live app (needs sign-up)</a> <a href="https://github.com/ShivamChavan01/agent-platform">GitHub</a></p>
 <details>
-<summary>Engineering notes</summary>
+<summary>How it works</summary>
 <div class="notes">
-<p>Built the React chat interface and FastAPI backend around project-specific prompts, conversations, and knowledge bases. Document retrieval uses pgvector, and assistants can call calculator, document-search, and web-search tools. Responses and tool updates stream over SSE; provider fallback handles unavailable models.</p>
+<p>Each project has its own prompt, conversations and knowledge base. Documents are searched with pgvector, and assistants can use a calculator, document search and web search. Replies and tool updates stream as they happen, and if a model is unavailable another provider takes over.</p>
 <p class="meta">Python · FastAPI · SQLAlchemy · PostgreSQL · pgvector · JWT · React · TypeScript · Docker</p>
-<p><strong>The decision.</strong> Enforce project access, retrieval scope, tool limits, and token accounting on the server.</p>
-<p><strong>Implementation.</strong> A React/TypeScript frontend talks to FastAPI. SQLAlchemy persists data in PostgreSQL, and document chunks are embedded in pgvector with project-scoped retrieval. Responses and tool or provider updates stream over SSE.</p>
-<p><strong>The hard part.</strong> One request crosses authentication, tenant ownership, retrieval, provider choice, tools, and streaming, so the server owns project access and token accounting, and the tool-calling loop is bounded.</p>
-<p><strong>Limits.</strong> Includes automated tests and a public demo. Deployment-specific tenant-isolation testing is still needed.</p>
+<p><strong>How it’s built.</strong> A React and TypeScript frontend talks to FastAPI. PostgreSQL holds the data, with document chunks embedded in pgvector and searched per project.</p>
+<p><strong>The hard part.</strong> One request crosses sign-in, project ownership, search, model choice, tools and streaming. The server owns access and token budgets, and tool calls stop after a fixed number of turns.</p>
+<p><strong>Limits.</strong> It has automated tests and a public demo. Tenant isolation still needs testing in a real deployment.</p>
 </div>
 </details>
 </article>
 
 <article class="project" id="project-mcp-foundry" data-project="mcp-foundry">
 <h3>MCP Foundry</h3>
-<p>Generate MCP tools from an API specification, evaluate them against a mock API, and repair failures in a bounded loop.</p>
-
-<p class="project-links"><a href="https://github.com/ShivamChavan01/MCP_Foundry">GitHub</a> · <a href="https://youtu.be/vRT6zaGCySg">Demo</a></p>
+<p>Give it an OpenAPI spec and it builds the MCP tools, runs real agent prompts against a mock of the API, repairs the ones that do badly, and tests again before registering them.</p>
+<p class="links"><a href="https://youtu.be/vRT6zaGCySg">Demo video</a> <a href="https://github.com/ShivamChavan01/MCP_Foundry">GitHub</a></p>
 <details>
-<summary>Engineering notes</summary>
+<summary>How it works</summary>
 <div class="notes">
-<p>A generated tool with a vague description fails at agent runtime. MCP Foundry rewrites ambiguous descriptions with an LLM, evaluates each tool against a live agent on an isolated Prism mock, and auto-repairs failures for up to 3 rounds across direct, rephrased, edge-case, and adversarial prompts. Survivors register into Codex's MCP config with a pass/fail scorecard. Built at the OpenAI Build Week Hackathon.</p>
+<p>Tools generated from a spec often have vague descriptions, and agents misuse them. MCP Foundry rewrites the unclear ones, tests every tool with a live agent on an isolated mock, and repairs failures for up to three rounds. Tools that pass are registered in Codex’s MCP config with a scorecard. Built at the OpenAI Build Week Hackathon.</p>
 <p class="meta">Python · FastAPI · OpenAPI · provider adapters · Prism · FastMCP</p>
-<p><strong>The decision.</strong> Evaluate generated tools on an isolated API mock and cap repair attempts at three rounds.</p>
-<p><strong>Implementation.</strong> An LLM pass rewrites ambiguous tool descriptions from the parsed OpenAPI spec. A live agent then tests each tool on an isolated Prism mock, and failures are repaired for up to three rounds across direct, rephrased, edge-case, and adversarial prompts. Passing tools register into Codex's MCP config with a scorecard.</p>
-<p><strong>The hard part.</strong> Verification must not become the hazard: a live agent needs an isolated mock, repair needs a stopping condition (three rounds), and the prompts must go beyond the happy path.</p>
-<p><strong>Limits.</strong> Mock-based evaluation does not establish compatibility with every production API.</p>
+<p><strong>How it’s built.</strong> Each tool faces four kinds of prompt: direct, rephrased, edge-case and adversarial. The mock runs on Prism, so no test touches the real API.</p>
+<p><strong>The hard part.</strong> Testing with a live agent has to be safe and has to stop. That is why it runs on a mock and gives up after three rounds.</p>
+<p><strong>Limits.</strong> Passing on a mock doesn’t prove a tool works with every production API.</p>
 </div>
 </details>
 </article>
 </section>
+
 <section id="experience" aria-labelledby="experience-title">
 <h2 id="experience-title">Work</h2>
-<article id="project-strivo" data-project="strivo">
+<article class="project" id="project-strivo" data-project="strivo">
 <h3>Eazytag · Full Stack Developer</h3>
-<p class="meta">10/2025 – Present · Bengaluru, India</p>
-<p>Strivo serves 50+ gym businesses across about 100 gyms and 3,000+ members. Full-stack contributions across Angular, Java 21 with Micronaut, and MongoDB. Recent merged work spans membership lifecycle, reporting, staff operations, and tenant isolation.</p>
-<ul><li>Built a guided membership-extension flow: dates lock after sale, each extension keeps a history and an optional fee, and non-admin roles route through admin approval.</li>
-<li>Added a per-package setting that locks terms during membership creation for non-admin staff, enforced on the server, and let members covered by a shared or family membership buy their own PT and add-ons.</li>
-<li>Reworked the at-risk member report and Not visited notifications around each member's latest recorded visit, alongside Finance drilldowns, staff follow-up counts, access attribution, and biometric connectivity alerts.</li>
-<li>Kept tenant and membership rules intact: gym-scoped product search and booking history, atomic waitlist admission, and upgrade, transfer, refund, and sales-attribution handling across existing data.</li></ul>
+<p class="meta">October 2025 – Present · Bengaluru, India</p>
+<p>Strivo serves 50+ gym businesses across about 100 gyms and 3,000+ members. I work across the whole stack: Angular on the front, Java 21 and Micronaut behind it, MongoDB underneath. Recent merged work:</p>
+<ul class="bullets">
+<li><strong>Memberships:</strong> a guided membership-extension flow with locked dates, history, an optional fee and admin approval, and personal training that can be sold without a gym membership.</li>
+<li><strong>Money:</strong> a Sales report that shows who sold, how it was paid and what is still due, invoices that can go out by email or WhatsApp right after a sale, and Finance drilldowns that match the totals above them.</li>
+<li><strong>Keeping members:</strong> at-risk reports and Not visited alerts based on each member’s latest visit, staff follow-up tracking, and alerts when a gym’s biometric device goes offline.</li>
+<li><strong>Getting the rules right:</strong> gym-scoped search and booking history, waitlist spots that only ever go to one person, and upgrades, transfers and refunds that keep sales credit with the right staff.</li>
+</ul>
 <details>
-<summary>Engineering notes</summary>
+<summary>More about the work</summary>
 <div class="notes">
-<p>I work on Strivo at Eazytag. Recent merged work: guided membership extensions with fees, history, and admin approval; package-level creation locks; PT purchases on shared and family memberships; attendance-driven at-risk reports and notification audiences; Finance drilldowns; staff follow-ups and access attribution; biometric connectivity alerts; and gym-scoped search and booking history.</p>
+<p>Strivo handles memberships, bookings, payments and staff for gyms.</p>
 <p class="meta">Angular · Java 21 · Micronaut · MongoDB · Change Streams</p>
-<p><strong>The decision.</strong> Keep tenant scope and membership invariants on the server, and make reporting and staff actions traceable.</p>
-<p><strong>Implementation.</strong> Angular interfaces for extensions, Finance drilldowns, follow-ups, and staff activity sit on Java 21/Micronaut services and MongoDB. Tenant scope, approval routing, and membership rules are enforced server-side, including the package creation lock and extension approvals.</p>
-<p><strong>The hard part.</strong> Totals must reconcile with their drilldowns, and upgrades, transfers, extensions, and refunds must keep usage, approval, and sales-attribution rules intact across existing data.</p>
-<p><strong>Limits.</strong> Delivered through shared team PRs that include collaborators' review changes.</p>
+<p><strong>How it’s built.</strong> Angular screens sit on Java 21 and Micronaut services with MongoDB. Tenant scope, approval routing and membership rules are enforced on the server, so a locked package stays locked whatever the screen sends.</p>
+<p><strong>The hard part.</strong> Totals have to match the drilldowns under them, and upgrades, transfers, extensions and refunds have to keep usage, approvals and sales credit right across existing data.</p>
+<p><strong>Limits.</strong> Delivered through shared team pull requests, which include teammates’ review changes.</p>
 </div>
 </details>
 </article>
 </section>
+
 <section id="more-projects" aria-labelledby="more-projects-title">
 <h2 id="more-projects-title">More projects</h2>
+
+<article class="project" id="project-xqc-swarm" data-project="xqc-swarm">
+<h3>xqc-swarm</h3>
+<p>Say “swarm it” and the feature gets split across several coding agents. Only work that passes the tests and a second agent’s review gets merged.</p>
+<p class="links"><a href="https://github.com/ShivamChavan01/XqC-skill">GitHub</a></p>
+<details>
+<summary>How it works</summary>
+<div class="notes">
+<p>You describe a feature in plain words and the skill splits it across agents, one owner per file, each in its own git worktree. Nothing merges until the build and tests pass, a second agent has reviewed the branch, and the app has booted. It is plain instructions in a SKILL.md file, so it loads in Claude Code, Codex, Cursor, Gemini CLI and Copilot, and a handover card lets a different model pick up the work. Full runs so far are on Claude Code only, on a small Python game, with agents run one after another.</p>
+<p class="meta">SKILL.md · Git worktrees · AGENTS.md · Python</p>
+</div>
+</details>
+</article>
+
+<article class="project" id="project-xqc-bench" data-project="xqc-bench">
+<h3>xQc-Bench</h3>
+<p>Can a coding agent fix a real bug from a one-line description? 38 tasks from open-source Python tools, scored only by the maintainers’ own tests.</p>
+<p class="links"><a href="https://github.com/ShivamChavan01/XqC-skill/blob/main/bench/xqc-bench.pdf">Paper (PDF)</a> <a href="https://github.com/ShivamChavan01/XqC-skill/tree/main/bench">Dataset and scoring script</a></p>
+<details>
+<summary>How it works</summary>
+<div class="notes">
+<p>38 real bug fixes from 10 open-source Python tools, including click, isort, flake8 and pyflakes. The agent gets the repository as it was before the fix and a one-line description, and only the maintainers’ hidden tests decide whether it solved the task. The maintainers’ own fixes pass 38 of 38. One run with a frontier coding agent solved 26, or 25 of 35 without three tasks whose answers had leaked, and that agent also helped build the set. It is a pilot: with 38 tasks, that number checks the harness and doesn’t rank anything. Not affiliated with xQc.</p>
+<p class="meta">Python · pytest · LaTeX</p>
+</div>
+</details>
+</article>
+
 <article class="project" id="project-autoace" data-project="autoace">
 <h3>AutoAce</h3>
-<p>Call-audio classification using DSP and language models, with cost reporting and a small three-call calibration set.</p>
-
-<p class="project-links"><a href="https://github.com/ShivamChavan01/autoace-voice-tone-classifier">GitHub</a></p>
+<p>Classifies call-centre audio by tone, background noise and quality. Cheap signal processing does the first pass; hosted models run only where they’re needed.</p>
+<p class="links"><a href="https://github.com/ShivamChavan01/autoace-voice-tone-classifier">GitHub</a></p>
 <details>
-<summary>Engineering notes</summary>
+<summary>How it works</summary>
 <div class="notes">
-<p>Nine fields — tone, noise type and severity, quality, overlap, silence — classified by a hybrid DSP + LLM pipeline that measures under $0.001/min at 85% field-match accuracy against 56% for DSP alone. A login-gated dashboard handles batch ZIP upload, cost tracking, and CSV/JSON export. The accuracy figure is a calibration measurement over three labeled calls.</p>
+<p>Nine fields per call, including tone, noise type and severity, audio quality, overlap and silence. Signal processing handles the cheap ones and language models the rest, for under $0.001 per audio minute. On three labeled calls it matched 85% of fields, against 56% for signal processing alone. A dashboard behind a login takes ZIP batches, tracks cost and exports CSV or JSON.</p>
 <p class="meta">Python · Groq (Whisper + LLM) · librosa · Silero VAD (ONNX) · FastAPI · React</p>
 </div>
 </details>
@@ -184,13 +435,12 @@
 
 <article class="project" id="project-opencode-terminal" data-project="opencode-terminal">
 <h3>opencode-terminal</h3>
-<p>Native terminal windows and persistent processes for coding agents, including servers, REPLs, and interactive programs.</p>
-
-<p class="project-links"><a href="https://github.com/ShivamChavan01/opencode-terminal">GitHub</a> · <a href="https://www.npmjs.com/package/opencode-terminal">npm</a></p>
+<p>Gives coding agents real terminals: servers that stay up, REPLs and interactive programs, on macOS, Windows and Linux.</p>
+<p class="links"><a href="https://github.com/ShivamChavan01/opencode-terminal">GitHub</a> <a href="https://www.npmjs.com/package/opencode-terminal">npm</a></p>
 <details>
-<summary>Engineering notes</summary>
+<summary>How it works</summary>
 <div class="notes">
-<p>Agent shells run a command and wait; development needs persistent servers, REPLs, and TTY programs. Nine tools open native terminal windows, auto-detect the project's run command across 15+ stacks, and manage background sessions — start, poll logs, send input, kill the whole process tree. Process cleanup is best-effort and depends on the operating system and terminal setup. Published to npm under MIT.</p>
+<p>Agent shells run a command and wait for it to finish, but real work needs servers that keep running, REPLs and interactive programs. Nine tools open native terminal windows, work out how to run the project across 15+ stacks, and manage background sessions: start, read logs, send input, and stop the whole process tree. Cleanup is best-effort and depends on the operating system. On npm under MIT.</p>
 <p class="meta">TypeScript · Node · Bun · OpenCode Plugins · macOS · Windows · Linux</p>
 </div>
 </details>
@@ -198,47 +448,70 @@
 
 <article class="project" id="project-voicecli" data-project="voicecli">
 <h3>voicecli</h3>
-<p>Offline push-to-talk transcription and local speech playback for terminal agents.</p>
-
-<p class="project-links"><a href="https://github.com/ShivamChavan01/voicecli">GitHub</a> · <a href="https://youtu.be/fVV5UPiRxZI">Demo</a></p>
+<p>Push-to-talk for terminal agents. Hold Ctrl+Space, talk, and it types into Claude Code, OpenCode or Codex. Replies are read back to you. Runs offline.</p>
+<p class="links"><a href="https://youtu.be/fVV5UPiRxZI">Demo video</a> <a href="https://github.com/ShivamChavan01/voicecli">GitHub</a></p>
 <details>
-<summary>Engineering notes</summary>
+<summary>How it works</summary>
 <div class="notes">
-<p>Terminal agents are read, not heard. voicecli holds Ctrl+Space to record, transcribes locally with faster-whisper, and types the text into whichever CLI has focus. A background watcher tails each agent's session store — Claude Code and Codex CLI JSONL, OpenCode's SQLite database — and speaks new assistant messages back through Piper TTS. The core loop runs locally after model setup, using a supported desktop environment, with no cloud STT key.</p>
+<p>Hold Ctrl+Space to record; faster-whisper transcribes on your machine and the text is typed into whichever terminal has focus. A background watcher follows each agent’s session files and reads new replies aloud with Piper. After the models are downloaded it needs no cloud key, just a supported desktop.</p>
 <p class="meta">Python · faster-whisper · xdotool · Piper TTS · SQLite</p>
 </div>
 </details>
 </article>
 </section>
+
 <section id="open-source" aria-labelledby="open-source-title">
 <h2 id="open-source-title">Open source</h2>
 <ul class="contributions">
-<li><p><strong>Eclipse JKube</strong><br>27 authored pull requests, 18 of them merged, in Eclipse JKube, including AssertJ and Mockito test modernization.</p>
-<p class="project-links"><a href="https://github.com/eclipse-jkube/jkube">GitHub</a></p></li>
-<li><p><strong>Jira CI/CD Status Panel</strong><br>A Forge/React Jira issue panel that shows GitHub Actions status, commit information, and recent runs, using fixed demo configuration.</p>
-<p class="project-links"><a href="https://github.com/ShivamChavan01/jira-cicd-panel">GitHub</a></p></li>
-<li><p><strong>supabase-lingo</strong><br>Published an npm package for a real-time, PostgreSQL event-driven translation pipeline, built for the Lingo.dev Hackathon.</p>
-<p class="project-links"><a href="https://www.npmjs.com/package/supabase-lingo">npm</a> · <a href="https://youtu.be/03hsGuhBdzQ">Demo</a> · <a href="https://github.com/ShivamChavan01/supabase-lingo">GitHub</a></p></li>
+<li>
+<h3>Eclipse JKube</h3>
+<p>27 authored pull requests, 18 of them merged, including moving older tests to AssertJ and Mockito.</p>
+<p class="links"><a href="https://github.com/eclipse-jkube/jkube/pulls?q=is%3Apr+author%3AShivamChavan01">My pull requests</a></p>
+</li>
+<li>
+<h3>Jira CI/CD Status Panel</h3>
+<p>Shows GitHub Actions status, commit details and recent runs inside a Jira issue. A demo tied to one repository, built for the Atlassian ForgeQuest hackathon.</p>
+<p class="links"><a href="https://github.com/ShivamChavan01/jira-cicd-panel">GitHub</a></p>
+</li>
+<li>
+<h3>supabase-lingo</h3>
+<p>Mark a Supabase column as translatable and its content is translated as rows change, using Postgres triggers and edge functions. An npm package built for the Lingo.dev hackathon.</p>
+<p class="links"><a href="https://www.npmjs.com/package/supabase-lingo">npm</a> <a href="https://youtu.be/03hsGuhBdzQ">Demo video</a> <a href="https://github.com/ShivamChavan01/supabase-lingo">GitHub</a></p>
+</li>
 </ul>
 </section>
+
 <section id="education" aria-labelledby="education-title">
 <h2 id="education-title">Education</h2>
-<p class="meta">08/2020 – 06/2023 · B.E. ELECTRONICS AND COMMUNICATION · BIET, DAVANGERE · CGPA 7.5</p>
+<h3>B.E. in Electronics and Communication</h3>
+<p>Bapuji Institute of Engineering and Technology (BIET), Davangere</p>
+<p class="meta">2020 – 2023 · CGPA 7.5</p>
 </section>
+
 <section id="contact" aria-labelledby="contact-title">
 <h2 id="contact-title">Contact</h2>
 <p>If I’ve built something you’d like to bring to your product, I’d love to join your team and keep working on it.</p>
-<p><a href="mailto:shivamrc189@gmail.com">shivamrc189@gmail.com</a> · <a href="https://cal.com/shivamchavan">Book a call</a></p>
+<p class="links"><a href="mailto:shivamrc189@gmail.com">shivamrc189@gmail.com</a> <a href="https://cal.com/shivamchavan">Book a call</a></p>
 </section>
+
 <details class="ask-dock">
 <summary>Ask about my work</summary>
 <form id="ask" action="/api/ask" method="post">
 <label for="ask-question">Ask about my work</label>
-<div class="ask-row"><input id="ask-question" name="question" type="text" maxlength="500" required placeholder="Projects, skills or experience…" aria-describedby="ask-note"><button type="submit">Ask</button></div>
-<small id="ask-note" class="meta">Groq helps answer questions using my portfolio. Please leave out personal details.</small>
+<div class="ask-row"><input id="ask-question" name="question" type="text" maxlength="500" required placeholder="Ask me anything. Go on…" aria-describedby="ask-note"><button type="submit">Ask</button></div>
 </form>
+<form id="ask-suggestions" action="/api/ask" method="post" aria-label="Suggested questions">
+<button name="question" value="Why should we hire Shivam?">Why should we hire Shivam?</button>
+<button name="question" value="Is Shivam a catch?">Is Shivam a catch?</button>
+<button name="question" value="What does Shivam do at Eazytag?">What does Shivam do at Eazytag?</button>
+</form>
+<small id="ask-note">An AI wingman (Groq). It jokes, but the facts come from this portfolio. Please leave out personal details.</small>
+<div class="ask-answer" aria-live="polite"></div>
 </details>
+
+<div class="thread-end" data-thread-end aria-hidden="true"></div>
 </main>
-<footer><a href="#top">Back to top</a> · Last updated December 2026</footer>
+
+<footer><a href="#top">Back to top</a> <span>Last updated December 2026</span></footer>
 </body>
 </html>

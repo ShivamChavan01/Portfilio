@@ -1,7 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {require} from './register.mjs';
-const {findProfileFacts,buildFactSelectionPrompt,askGroq,resolveFactSelection}=require('../lib/ask.ts');
+const {findProfileFacts,buildAnswerPrompt,askGroq,checkAnswer}=require('../lib/ask.ts');
+const reply=(...factIds)=>JSON.stringify({answer:'Shivam, at your service.',factIds});
+const textOf=id=>({answer:approvedFacts.find(f=>f.id===id).text});
 const {approvedFacts}=require('../lib/profile-facts.ts');
 
 const questions=[
@@ -57,56 +59,51 @@ test('common recruiter questions and the reported typo find an evidence-backed a
   assert.ok(candidates.length<=8);
  }
 });
-test('recruiter summaries are canonical, sourced, and do not grant access to unrelated claims',()=>{
+test('recruiter facts are sourced, and do not grant access to unrelated ones',()=>{
  for(const [question,id] of questions){
   const candidates=findProfileFacts(question);
   const original=approvedFacts.find(f=>f.id===id);
   assert.ok(original?.evidence.length);
-  const result=resolveFactSelection(JSON.stringify({factIds:[id]}),candidates);
-  assert.equal(result.answer,original.text);
+  const result=checkAnswer(reply(id),candidates);
   assert.ok(result.sources.length>0);
-  assert.ok(result.answer.length<1000);
+  assert.ok(original.text.length<1000);
  }
- assert.equal(resolveFactSelection('{"factIds":["recruiter.fit"]}',findProfileFacts('Cutroom export MP4')),null);
- assert.equal(resolveFactSelection('{"factIds":["recruiter.fit"],"answer":"Best engineer in the world"}',findProfileFacts('Why hire him?')),null);
+ assert.equal(checkAnswer(reply('recruiter.fit'),findProfileFacts('Cutroom export MP4')),'unknown fact ids');
 });
-test('hiring and role answers identify a full-stack engineer with frontend, backend and database experience',()=>{
+test('hiring and role facts identify a full-stack engineer with frontend, backend and database experience',()=>{
  for(const question of ['Why should we hire him?','What are his strengths?','What roles is he suited for?','Is he a full stack engineer?']){
-  const candidates=findProfileFacts(question);
-  const result=resolveFactSelection(JSON.stringify({factIds:[candidates[0].id]}),candidates);
+  const result=textOf(findProfileFacts(question)[0].id);
   assert.match(result.answer,/^Shivam is a full-stack engineer\b/);
   assert.match(result.answer,/Angular/);
   assert.match(result.answer,/React frontend/);
   assert.match(result.answer,/FastAPI backend/);
   assert.match(result.answer,/MongoDB/);
-  assert.ok(result.sources.length>0);
  }
 });
-test('hiring prompts allow evidence-based fit without requesting invented rankings or personality',()=>{
- const prompt=buildFactSelectionPrompt(findProfileFacts('Why should we hire him?'));
+test('hiring prompts keep opinions and rankings out',()=>{
+ const prompt=buildAnswerPrompt(findProfileFacts('Why should we hire him?'));
  assert.ok(prompt.includes('recruiter.fit'));
- assert.ok(prompt.includes('hiring'));
- assert.ok(prompt.includes('Do not write an answer'));
+ assert.ok(prompt.includes('rankings, unlisted skills'));
+ assert.ok(prompt.includes('name real limits from FACTS'));
 });
 test('engineering assessments include positive evidence and concrete areas to improve',()=>{
  for(const question of ['Is he a good engineer?','Is he a good enginner? If not tell me his negative things.']){
   const candidates=findProfileFacts(question);
-  const result=resolveFactSelection('{"factIds":["recruiter.assessment"]}',candidates);
+  const result=textOf('recruiter.assessment');
+  const sources=checkAnswer(reply('recruiter.assessment'),candidates).sources;
   assert.match(result.answer,/full-stack engineer/);
   assert.match(result.answer,/positive signs/);
-  assert.match(result.answer,/Cutroom is a prototype/);
+  assert.match(result.answer,/Cutroom is a solo project without live collaboration/);
   assert.match(result.answer,/three calibration calls/);
   assert.match(result.answer,/broader evaluations/);
   assert.match(result.answer,/Eazytag résumé/);
-  assert.ok(result.sources.some(s=>s.href.includes('/cutroom/blob/')));
-  assert.ok(result.sources.some(s=>s.href.includes('/autoace-voice-tone-classifier/blob/')));
+  assert.ok(sources.some(s=>s.href.includes('/cutroom/blob/')));
+  assert.ok(sources.some(s=>s.href.includes('/autoace-voice-tone-classifier/blob/')));
  }
- const criticism=resolveFactSelection('{"factIds":["recruiter.gaps"]}',findProfileFacts('What are his negative things?'));
+ const criticism=textOf(findProfileFacts('What are his negative things?')[0].id);
  assert.match(criticism.answer,/Areas to improve/);
  assert.match(criticism.answer,/production-readiness evidence/);
  assert.match(criticism.answer,/broader test\/evaluation results/);
- assert.ok(buildFactSelectionPrompt(findProfileFacts('Is he a good engineer?')).includes('engineering assessments and constructive criticism'));
- assert.equal(resolveFactSelection('{"factIds":["recruiter.assessment"],"answer":"He is lazy and incompetent"}',findProfileFacts('Is he a good engineer?')),null);
  assert.ok(findProfileFacts('What are the negatives of Cutroom?').every(f=>f.topic==='cutroom'));
 });
 test('ordinary project questions retain their focused evidence and private claims remain unsupported',()=>{
@@ -114,26 +111,24 @@ test('ordinary project questions retain their focused evidence and private claim
  for(const q of ['What salary should we hire him at?','Why should we hire him based on his wife?','What is his favorite food?','Write Python code for an app'])
   assert.deepEqual(findProfileFacts(q),[],q);
 });
-test('the reported hiring question reaches strict Groq selection and produces the reviewed answer',async()=>{
+test('the reported hiring question reaches Groq with the matching fact',async()=>{
  const candidates=findProfileFacts('Why shouwd we hire him?');let called=false;
  const result=await askGroq({question:'Why shouwd we hire him?',candidates,key:'mock-only',model:'openai/gpt-oss-20b',signal:new AbortController().signal,fetcher:async(_,init)=>{
   called=true;const body=JSON.parse(init.body);
   assert.ok(body.response_format.json_schema.schema.properties.factIds.items.enum.includes('recruiter.fit'));
-  return Response.json({choices:[{finish_reason:'stop',message:{content:'{"factIds":["recruiter.fit"]}'}}]});
+  return Response.json({choices:[{finish_reason:'stop',message:{content:reply('recruiter.fit')}}]});
  }});
  assert.equal(called,true);
  assert.equal(result.ok,true);
- assert.equal(result.answer,approvedFacts.find(f=>f.id==='recruiter.fit').text);
+ assert.equal(result.answer,'Shivam, at your service.');
 });
-
-
 test('all allowed recruiter selections fit the client response contract with their evidence',()=>{
  const {isAskResponse}=require('../lib/ask-shared.ts');
  for(const [question] of questions){
   const candidates=findProfileFacts(question);
   for(let i=0;i<candidates.length;i++)for(let j=i;j<candidates.length;j++)for(let k=j;k<candidates.length;k++){
    const ids=[...new Set([candidates[i].id,candidates[j].id,candidates[k].id])];
-   const result=resolveFactSelection(JSON.stringify({factIds:ids}),candidates);
+   const result=checkAnswer(reply(...ids),candidates);
    assert.ok(isAskResponse({ok:true,...result}),`${question}: ${ids.join(',')}`);
   }
  }

@@ -11,17 +11,17 @@ const render = (name) =>
     React.createElement(require(`../components/${name}.tsx`).default),
   );
 
-test("filters select all eight projects without mutating the source", () => {
+test("filters select all ten projects without mutating the source", () => {
   const original = [...work];
-  assert.equal(filterProjects("All work").length, 8);
+  assert.equal(filterProjects("All work").length, 10);
   assert.deepEqual(
     filterProjects("Products")
       .map((p) => p.slug)
       .sort(),
     ["cutroom", "strivo"],
   );
-  assert.equal(filterProjects("AI systems").length, 3);
-  assert.equal(filterProjects("Developer tools").length, 3);
+  assert.equal(filterProjects("AI systems").length, 4);
+  assert.equal(filterProjects("Developer tools").length, 4);
   assert.deepEqual(work, original);
 });
 test("empty and unclassified project collections are handled", () => {
@@ -43,10 +43,10 @@ test("project names and deep links are unique and every case-study link resolves
         caseStudies.some((study) => `#${study.anchor}` === entry.caseStudyHref),
       );
 });
-test("selected work renders five illustrated projects, three archive entries, and filter controls", () => {
+test("selected work renders five illustrated projects, five archive entries, and filter controls", () => {
   const html = render("selected-work");
   assert.equal((html.match(/class="profile-project"/g) || []).length, 5);
-  assert.equal((html.match(/class="profile-project-row"/g) || []).length, 3);
+  assert.equal((html.match(/class="profile-project-row"/g) || []).length, 5);
   for (const project of work) assert.ok(html.includes(project.name));
   assert.ok(html.includes('aria-label="Filter projects"'));
   assert.ok(html.includes('role="status"'));

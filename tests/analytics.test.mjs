@@ -122,9 +122,12 @@ test("native Ask and project notes record actions without question text", () => 
     for (const [open, dock] of [[false, true], [true, true], [true, false]]) {
       analytics.handlePortfolioToggle({ target: new HTMLDetailsElement(open, dock) });
     }
-    analytics.handlePortfolioSubmit({ target: new HTMLFormElement() });
+    for (const id of ["ask", "ask-suggestions", "unrelated"]) {
+      const form = Object.assign(new HTMLFormElement(), { id, question: "private question" });
+      analytics.handlePortfolioSubmit({ target: form });
+    }
     assert.deepEqual(captured, [
-      ["ask_opened", {}], ["engineering_notes_opened", { project: "cutroom" }], ["ask_submitted", {}],
+      ["ask_opened", {}], ["engineering_notes_opened", { project: "cutroom" }], ["ask_submitted", {}], ["ask_submitted", {}],
     ]);
   } finally {
     globalThis.HTMLDetailsElement = originalDetails;

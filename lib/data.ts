@@ -57,11 +57,11 @@ export const hero = {
 } as const;
 
 export const sectionIntros = {
-  work: "Things I've built.",
+  work: "Things I’ve built.",
   experience:
     "One role, one platform. Features owned end to end, on-call included.",
   openSource:
-    "Contributions to other people's codebases: merged PRs in Eclipse JKube, plus Atlassian and npm.",
+    "Contributions to other people’s codebases: merged PRs in Eclipse JKube, plus Atlassian and npm.",
   contact: "No forms. Email is fastest.",
 } as const;
 
@@ -88,10 +88,11 @@ export const work: WorkEntry[] = [
     "name": "Cutroom",
     "year": "2026",
     "descriptor": "Versioned browser video editing with brief-grounded proposals and merge review.",
-    "summary": "A browser video editor with alternate cuts, three-way timeline merges, and explicit conflict review. Brief-grounded Assistant proposals are previewed before Apply. Share links let others play and compare chosen cuts and their history. Also: local gain-match suggestions, synchronized multitrack playback, and full-resolution source editing copies. IndexedDB and OPFS restore local work with stale-tab overwrite protection. Timeline delivery uses OTIO, FCPXML, EDL, or native JSON.",
+    "summary": "Every cut has a history you can branch and merge, like code. The merge compares both versions with the point where they split and stops for you when two edits claim the same time. The finished cut renders to MP4 in the browser and matches the preview, and nothing is uploaded. Share links let others play and compare chosen cuts and their history. An Assistant can suggest edits based on your brief, and you preview them before applying. It can also prepare full-resolution editing copies for smoother playback, and your work is saved in the browser.",
     "stack": [
       "TypeScript",
       "React",
+      "WebCodecs",
       "IndexedDB",
       "OPFS"
     ],
@@ -130,7 +131,7 @@ export const work: WorkEntry[] = [
     "name": "VoiceScope",
     "year": "2026",
     "descriptor": "Voice AI observability through evidence-linked post-call analysis and STT review.",
-    "summary": "Voice AI observability for post-call inspection using transcripts, original audio, policy findings, and evaluator checks. The latest code adds quote-linked Calls review, versioned refund and escalation checks, STT reference comparison, persistent Bolna ingestion receipts, and SQLite/FastEmbed retrieval. Automatic STT comparisons are labeled as transcript disagreement, and uncertain findings remain reviewable.",
+    "summary": "After a call, VoiceScope reads the transcript, the original audio and your policies, and points to the exact quotes a person should look at. The latest code adds a Calls view with quote-linked findings, versioned refund and escalation checks, speech-to-text comparison against a reference, and local search with SQLite and FastEmbed. When it isn’t sure, it says so and leaves the call for review.",
     "stack": [
       "Python",
       "FastAPI",
@@ -173,7 +174,7 @@ export const work: WorkEntry[] = [
     descriptor:
       "Generate MCP tools from API specs, then evaluate and repair them.",
     summary:
-      "A generated tool with a vague description fails at agent runtime. MCP Foundry rewrites ambiguous descriptions with an LLM, evaluates each tool against a live agent on an isolated Prism mock, and auto-repairs failures for up to 3 rounds across direct, rephrased, edge-case, and adversarial prompts. Survivors register into Codex's MCP config with a pass/fail scorecard. Built at the OpenAI Build Week Hackathon.",
+      "Tools generated from a spec often have vague descriptions, and agents misuse them. MCP Foundry rewrites the unclear ones, tests every tool with a live agent on an isolated mock, and repairs failures for up to three rounds. Tools that pass are registered in Codex’s MCP config with a scorecard. Built at the OpenAI Build Week Hackathon.",
     stack: [
       "Python",
       "FastAPI",
@@ -194,7 +195,7 @@ export const work: WorkEntry[] = [
         href: "https://github.com/ShivamChavan01/MCP_Foundry",
         external: true,
       },
-      { label: "Demo", href: "https://youtu.be/vRT6zaGCySg", external: true },
+      { label: "Demo video", href: "https://youtu.be/vRT6zaGCySg", external: true },
     ],
     caseStudyHref: "#case-study-mcp-foundry",
   },
@@ -205,7 +206,7 @@ export const work: WorkEntry[] = [
     "year": "10/2025 – Present",
     "current": true,
     "descriptor": "Multi-tenant gym SaaS covering memberships, reporting, staff workflows, and biometric alerts.",
-    "summary": "I work on Strivo at Eazytag. Recent merged work: guided membership extensions with fees, history, and admin approval; package-level creation locks; PT purchases on shared and family memberships; attendance-driven at-risk reports and notification audiences; Finance drilldowns; staff follow-ups and access attribution; biometric connectivity alerts; and gym-scoped search and booking history.",
+    "summary": "Strivo handles memberships, bookings, payments and staff for gyms.",
     "stack": [
       "Angular",
       "Java 21",
@@ -229,7 +230,7 @@ export const work: WorkEntry[] = [
     descriptor:
       "Project-specific AI assistants with document search, tools, and configurable model providers.",
     summary:
-      "Built the React chat interface and FastAPI backend around project-specific prompts, conversations, and knowledge bases. Document retrieval uses pgvector, and assistants can call calculator, document-search, and web-search tools. Responses and tool updates stream over SSE; provider fallback handles unavailable models.",
+      "Each project has its own prompt, conversations and knowledge base. Documents are searched with pgvector, and assistants can use a calculator, document search and web search. Replies and tool updates stream as they happen, and if a model is unavailable another provider takes over.",
     stack: [
       "Python",
       "FastAPI",
@@ -254,7 +255,7 @@ export const work: WorkEntry[] = [
         external: true,
       },
       {
-        label: "Live",
+        label: "Live app (needs sign-up)",
         href: "https://agent-platform-popb.onrender.com/",
         external: true,
       },
@@ -269,7 +270,7 @@ export const work: WorkEntry[] = [
     descriptor:
       "Hybrid DSP and LLM call-audio classification with calibration and cost reporting.",
     summary:
-      "Nine fields — tone, noise type and severity, quality, overlap, silence — classified by a hybrid DSP + LLM pipeline that measures under $0.001/min at 85% field-match accuracy against 56% for DSP alone. A login-gated dashboard handles batch ZIP upload, cost tracking, and CSV/JSON export. The accuracy figure is a calibration measurement over three labeled calls.",
+      "Nine fields per call, including tone, noise type and severity, audio quality, overlap and silence. Signal processing handles the cheap ones and language models the rest, for under $0.001 per audio minute. On three labeled calls it matched 85% of fields, against 56% for signal processing alone. A dashboard behind a login takes ZIP batches, tracks cost and exports CSV or JSON.",
     stack: [
       "Python",
       "Groq (Whisper + LLM)",
@@ -299,7 +300,7 @@ export const work: WorkEntry[] = [
     descriptor:
       "An OpenCode plugin for real terminals and persistent process control.",
     summary:
-      "Agent shells run a command and wait; development needs persistent servers, REPLs, and TTY programs. Nine tools open native terminal windows, auto-detect the project's run command across 15+ stacks, and manage background sessions — start, poll logs, send input, kill the whole process tree. Process cleanup is best-effort and depends on the operating system and terminal setup. Published to npm under MIT.",
+      "Agent shells run a command and wait for it to finish, but real work needs servers that keep running, REPLs and interactive programs. Nine tools open native terminal windows, work out how to run the project across 15+ stacks, and manage background sessions: start, read logs, send input, and stop the whole process tree. Cleanup is best-effort and depends on the operating system. On npm under MIT.",
     stack: [
       "TypeScript",
       "Node",
@@ -336,7 +337,7 @@ export const work: WorkEntry[] = [
     descriptor:
       "An offline push-to-talk voice layer for terminal coding agents.",
     summary:
-      "Terminal agents are read, not heard. voicecli holds Ctrl+Space to record, transcribes locally with faster-whisper, and types the text into whichever CLI has focus. A background watcher tails each agent's session store — Claude Code and Codex CLI JSONL, OpenCode's SQLite database — and speaks new assistant messages back through Piper TTS. The core loop runs locally after model setup, using a supported desktop environment, with no cloud STT key.",
+      "Hold Ctrl+Space to record; faster-whisper transcribes on your machine and the text is typed into whichever terminal has focus. A background watcher follows each agent’s session files and reads new replies aloud with Piper. After the models are downloaded it needs no cloud key, just a supported desktop.",
     stack: ["Python", "faster-whisper", "xdotool", "Piper TTS", "SQLite"],
     spec: [
       "fully offline",
@@ -349,7 +350,54 @@ export const work: WorkEntry[] = [
         href: "https://github.com/ShivamChavan01/voicecli",
         external: true,
       },
-      { label: "Demo", href: "https://youtu.be/fVV5UPiRxZI", external: true },
+      { label: "Demo video", href: "https://youtu.be/fVV5UPiRxZI", external: true },
+    ],
+  },
+  {
+    slug: "xqc-swarm",
+    index: "08",
+    name: "xqc-swarm",
+    year: "Dec 2026",
+    descriptor:
+      "An agent skill that runs a swarm of coding agents in parallel, each on its own copy of the code.",
+    summary:
+      "You describe a feature in plain words and the skill splits it across agents, one owner per file, each in its own git worktree. Nothing merges until the build and tests pass, a second agent has reviewed the branch, and the app has booted. It is plain instructions in a SKILL.md file, so it loads in Claude Code, Codex, Cursor, Gemini CLI and Copilot, and a handover card lets a different model pick up the work. Full runs so far are on Claude Code only, on a small Python game, with agents run one after another.",
+    stack: ["SKILL.md", "Git worktrees", "AGENTS.md", "Python"],
+    spec: [
+      "test-gated merge queue",
+      "model-to-model handover",
+      "tested on Claude Code so far",
+    ],
+    links: [
+      {
+        label: "GitHub",
+        href: "https://github.com/ShivamChavan01/XqC-skill",
+        external: true,
+      },
+    ],
+  },
+  {
+    slug: "xqc-bench",
+    index: "09",
+    name: "xQc-Bench",
+    year: "Dec 2026",
+    descriptor:
+      "A small coding-agent benchmark built from real bug fixes in open-source Python tools.",
+    summary:
+      "38 real bug fixes from 10 open-source Python tools, including click, isort, flake8 and pyflakes. The agent gets the repository as it was before the fix and a one-line description, and only the maintainers’ hidden tests decide whether it solved the task. The maintainers’ own fixes pass 38 of 38. One run with a frontier coding agent solved 26, or 25 of 35 without three tasks whose answers had leaked, and that agent also helped build the set. It is a pilot: with 38 tasks, that number checks the harness and doesn’t rank anything. Not affiliated with xQc.",
+    stack: ["Python", "pytest", "LaTeX"],
+    spec: ["38 tasks from 10 repos", "maintainer fixes 38/38", "reference run 26/38"],
+    links: [
+      {
+        label: "Paper (PDF)",
+        href: "https://github.com/ShivamChavan01/XqC-skill/blob/main/bench/xqc-bench.pdf",
+        external: true,
+      },
+      {
+        label: "Dataset and scoring script",
+        href: "https://github.com/ShivamChavan01/XqC-skill/tree/main/bench",
+        external: true,
+      },
     ],
   },
 
@@ -359,20 +407,20 @@ export const experience = {
   "role": "Full Stack Developer",
   "org": "Eazytag",
   "platform": "Strivo SaaS Platform",
-  "dates": "10/2025 – Present",
+  "dates": "October 2025 – Present",
   "location": "Bengaluru, India",
   "current": true,
-  "framing": "Strivo serves 50+ gym businesses across about 100 gyms and 3,000+ members. Full-stack contributions across Angular, Java 21 with Micronaut, and MongoDB. Recent merged work spans membership lifecycle, reporting, staff operations, and tenant isolation.",
+  "framing": "Strivo serves 50+ gym businesses across about 100 gyms and 3,000+ members. I work across the whole stack: Angular on the front, Java 21 and Micronaut behind it, MongoDB underneath. Recent merged work:",
   "bullets": [
-    "Built a guided membership-extension flow: dates lock after sale, each extension keeps a history and an optional fee, and non-admin roles route through admin approval.",
-    "Added a per-package setting that locks terms during membership creation for non-admin staff, enforced on the server, and let members covered by a shared or family membership buy their own PT and add-ons.",
-    "Reworked the at-risk member report and Not visited notifications around each member's latest recorded visit, alongside Finance drilldowns, staff follow-up counts, access attribution, and biometric connectivity alerts.",
-    "Kept tenant and membership rules intact: gym-scoped product search and booking history, atomic waitlist admission, and upgrade, transfer, refund, and sales-attribution handling across existing data."
+    "Memberships: a guided membership-extension flow with locked dates, history, an optional fee and admin approval, and personal training that can be sold without a gym membership.",
+    "Money: a Sales report that shows who sold, how it was paid and what is still due, invoices that can go out by email or WhatsApp right after a sale, and Finance drilldowns that match the totals above them.",
+    "Keeping members: at-risk reports and Not visited alerts based on each member’s latest visit, staff follow-up tracking, and alerts when a gym’s biometric device goes offline.",
+    "Getting the rules right: gym-scoped search and booking history, waitlist spots that only ever go to one person, and upgrades, transfers and refunds that keep sales credit with the right staff."
   ]
 } as const;
 
 export const education =
-  "08/2020 – 06/2023 · B.E. ELECTRONICS AND COMMUNICATION · BIET, DAVANGERE · CGPA 7.5";
+  "B.E. in Electronics and Communication, Bapuji Institute of Engineering and Technology (BIET), Davangere, 2020 – 2023, CGPA 7.5.";
 
 export type OpenSourceEntry = {
   name: string;
@@ -389,12 +437,12 @@ export const openSource: OpenSourceEntry[] = [
     org: "Eclipse Foundation",
     period: "07/2024 – 11/2024",
     description:
-      "27 authored pull requests, 18 of them merged, in Eclipse JKube, including AssertJ and Mockito test modernization.",
+      "27 authored pull requests, 18 of them merged, including moving older tests to AssertJ and Mockito.",
     meta: "ECLIPSE FOUNDATION · 07/2024 – 11/2024 · 27 AUTHORED · 18 MERGED · ASSERTJ + MOCKITO",
     links: [
       {
-        label: "GitHub",
-        href: "https://github.com/eclipse-jkube/jkube",
+        label: "My pull requests",
+        href: "https://github.com/eclipse-jkube/jkube/pulls?q=is%3Apr+author%3AShivamChavan01",
         external: true,
       },
     ],
@@ -402,14 +450,14 @@ export const openSource: OpenSourceEntry[] = [
   {
     name: "Jira CI/CD Status Panel",
     description:
-      "A Forge/React Jira issue panel that shows GitHub Actions status, commit information, and recent runs, using fixed demo configuration.",
+      "Shows GitHub Actions status, commit details and recent runs inside a Jira issue. A demo tied to one repository, built for the Atlassian ForgeQuest hackathon.",
     meta: "ATLASSIAN FORGE · GITHUB ACTIONS IN JIRA",
     links: [{ label: "GitHub", href: "https://github.com/ShivamChavan01/jira-cicd-panel", external: true }],
   },
   {
     name: "supabase-lingo",
     description:
-      "Published an npm package for a real-time, PostgreSQL event-driven translation pipeline, built for the Lingo.dev Hackathon.",
+      "Mark a Supabase column as translatable and its content is translated as rows change, using Postgres triggers and edge functions. An npm package built for the Lingo.dev hackathon.",
     meta: "NPM PACKAGE · POSTGRESQL EVENT-DRIVEN PIPELINE · LINGO.DEV HACKATHON",
     links: [
       {
@@ -425,7 +473,7 @@ export const openSource: OpenSourceEntry[] = [
 
 export const contact = {
   closing:
-    "I build production systems and take the on-call for them. If that's useful to you, email is the fastest route.",
+    "I build production systems and take the on-call for them. If that’s useful to you, email is the fastest route.",
   colophon: "Shivam Chavan · Full-stack engineer · Bengaluru, India",
   buildNote: "NEXT.JS + TAILWIND · POSTHOG ANALYTICS",
 } as const;

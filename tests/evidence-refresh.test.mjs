@@ -10,11 +10,11 @@ const fact = (id) => approvedFacts.find((entry) => entry.id === id);
 
 test("newer project capabilities retain their delivery boundaries", () => {
   const cutroom = work.find((project) => project.slug === "cutroom");
-  assert.match(cutroom.summary, /Brief-grounded Assistant proposals/);
+  assert.match(cutroom.summary, /suggest edits based on your brief/);
   assert.match(cutroom.summary, /Share links/);
-  assert.match(cutroom.summary, /source editing copies/);
-  assert.match(fact("cutroom.delivery").text, /main branch passes CI/);
-  assert.match(fact("cutroom.limits").text, /Rendered edited-sequence export/);
+  assert.match(cutroom.summary, /full-resolution editing copies/);
+  assert.match(fact("cutroom.delivery").text, /main branch passes its automated checks/);
+  assert.match(fact("cutroom.limits").text, /renders the edited timeline to an MP4/);
   const voicescope = work.find((project) => project.slug === "voicescope");
   assert.ok(voicescope.stack.includes("SQLite"));
   assert.ok(voicescope.stack.includes("FastEmbed"));
@@ -41,7 +41,7 @@ test("source references and employment wording match the December refresh", () =
     for (const source of entry.evidence) {
       if (source.href.includes("/cutroom/blob/")) {
         assert.ok(
-          /8faedfec10e9c7c2d200a4d586ee3c5b457f53c5|8435ef513fe7af1b4b1abe9fd399a815152e27a8/.test(source.href),
+          /8faedfec10e9c7c2d200a4d586ee3c5b457f53c5|8435ef513fe7af1b4b1abe9fd399a815152e27a8|4f80b852745542564ef532770610909546594f68/.test(source.href),
         );
       }
       if (source.href.includes("/voiceScope/blob/")) {
@@ -88,4 +88,23 @@ test("Strivo scale appears on the public page and in the Ask employment facts", 
   }
   for (const question of ["How big is Strivo?", "What scale does Eazytag operate at?"])
     assert.ok(findProfileFacts(question).some((entry) => entry.id === "experience.scope"), question);
+});
+
+test("the suggested merge question has a fact that answers it", () => {
+  const candidates = findProfileFacts("How does Cutroom handle merge conflicts?");
+  assert.ok(candidates.some((entry) => entry.id === "cutroom.merge"));
+  assert.match(fact("cutroom.merge").text, /clips now overlap on the same track/);
+});
+
+test("public files never identify a private repository", async () => {
+  const { readdirSync, readFileSync } = await import("node:fs");
+  const named = /private repository `[^`]+\/[^`]+`/i;
+  for (const folder of ["docs", "lib", "app", "components", "public"]) {
+    const root = new URL(`../${folder}/`, import.meta.url);
+    for (const entry of readdirSync(root, { recursive: true, withFileTypes: true })) {
+      if (!entry.isFile()) continue;
+      const path = `${entry.parentPath}/${entry.name}`;
+      assert.doesNotMatch(readFileSync(path, "utf8"), named, path);
+    }
+  }
 });

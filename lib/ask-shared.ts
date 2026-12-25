@@ -7,6 +7,10 @@ export function isSafeSourceHref(href: string): boolean {
       ["github.com", "www.npmjs.com"].includes(url.hostname);
   } catch { return false; }
 }
+/** Where an answer's source lives on the public page. */
+export function pageHref(href: string): string {
+  return href.replace(/^#hero-heading$/, "#top").replace(/^#work$/, "#projects").replace(/^#case-study-/, "#project-");
+}
 export type AskSource = { id: string; title: string; href: string };
 export type AskResponse =
   | { ok: true; answer: string; sources: AskSource[] }
