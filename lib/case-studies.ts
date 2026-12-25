@@ -54,7 +54,7 @@ export const caseStudies: CaseStudy[] = [
     "anchor": "case-study-cutroom",
     "project": "Cutroom",
     "teaser": "Versioned editing, bounded Assistant proposals, and shareable cuts.",
-    "stack": "TypeScript · React · IndexedDB · OPFS",
+    "stack": "TypeScript · React · WebCodecs · IndexedDB · OPFS",
     "year": "2026",
     "heroMetric": "Reviewed editing decisions",
     "links": [
@@ -68,9 +68,9 @@ export const caseStudies: CaseStudy[] = [
       }
     ],
     sections: [
-      { label: "ARCHITECTURE", body: "A TypeScript engine records undoable timeline operations and merges branches against a common ancestor. Bounded retrieval ties the editing brief to timestamped source notes, and duration, coverage, and ordering checks gate proposals. IndexedDB transactions reject stale-tab overwrites; OPFS keeps media local." },
-      { label: "ENGINEERING CHALLENGE", body: "Sharing without accounts: cuts, history, and footage are published by content hash to private object storage using presigned uploads. Only the creating device can update or stop a link, and recipients' edits stay on their device." },
-      { label: "RESULT", body: "A browser-editor prototype. Rendered-sequence export and live collaboration are not implemented." },
+      { label: "ARCHITECTURE", body: "A TypeScript engine records every edit as an undoable operation and merges branches against their common ancestor. Projects live in IndexedDB and media in OPFS, so footage stays on your machine unless you share a cut, and a stale tab can’t overwrite newer work." },
+      { label: "ENGINEERING CHALLENGE", body: "Sharing without accounts. Cuts, history and footage are stored by content hash in private object storage through presigned uploads, so republishing after a small trim sends only a few KB. Only the device that made a link can change or stop it." },
+      { label: "RESULT", body: "Live collaboration is not implemented, and the Final Cut Pro XML export has a known compatibility issue. About 3,000 automated tests cover the editor and engine." },
     ],
   },
   {
@@ -116,9 +116,9 @@ export const caseStudies: CaseStudy[] = [
       }
     ],
     sections: [
-      { label: "ARCHITECTURE", body: "FastAPI accepts audio, attributed text, and call webhooks. The pipeline combines speaker attribution, configured policy checks, retrieved context from local FastEmbed/SQLite indexes, and model analysis. A Next.js interface links exact-quote findings to transcript turns." },
-      { label: "ENGINEERING CHALLENGE", body: "Uncertainty must survive the pipeline: inferred speakers keep their provenance, refund-completion claims need action evidence, and STT rates are withheld when a human-verified reference or timing alignment is missing." },
-      { label: "RESULT", body: "Policy findings are limited to supported refund-guarantee and escalation checks. A lack of matches does not show that a call was compliant." },
+      { label: "ARCHITECTURE", body: "FastAPI takes in audio, transcripts and call webhooks. The pipeline works out who is speaking, checks the configured policies, pulls in matching context and runs a model over the result. A Next.js interface ties each finding to the turn it came from." },
+      { label: "ENGINEERING CHALLENGE", body: "Keeping uncertainty visible. Guessed speakers stay marked as guesses, a claimed refund needs evidence that it happened, and speech-to-text error rates are held back unless a person has checked the reference." },
+      { label: "RESULT", body: "Policy checks cover refund guarantees and escalations only. A call with no findings isn’t proof that it was compliant." },
     ],
   },
   {
@@ -149,9 +149,9 @@ export const caseStudies: CaseStudy[] = [
       label: "MCP Foundry demo",
     },
     sections: [
-      { label: "ARCHITECTURE", body: "An LLM pass rewrites ambiguous tool descriptions from the parsed OpenAPI spec. A live agent then tests each tool on an isolated Prism mock, and failures are repaired for up to three rounds across direct, rephrased, edge-case, and adversarial prompts. Passing tools register into Codex's MCP config with a scorecard." },
-      { label: "ENGINEERING CHALLENGE", body: "Verification must not become the hazard: a live agent needs an isolated mock, repair needs a stopping condition (three rounds), and the prompts must go beyond the happy path." },
-      { label: "RESULT", body: "Mock-based evaluation does not establish compatibility with every production API." },
+      { label: "ARCHITECTURE", body: "Each tool faces four kinds of prompt: direct, rephrased, edge-case and adversarial. The mock runs on Prism, so no test touches the real API." },
+      { label: "ENGINEERING CHALLENGE", body: "Testing with a live agent has to be safe and has to stop. That is why it runs on a mock and gives up after three rounds." },
+      { label: "RESULT", body: "Passing on a mock doesn’t prove a tool works with every production API." },
     ],
   },
   {
@@ -184,9 +184,9 @@ export const caseStudies: CaseStudy[] = [
     "heroMetric": "Merged full-stack contributions",
     "links": [],
     sections: [
-      { label: "ARCHITECTURE", body: "Angular interfaces for extensions, Finance drilldowns, follow-ups, and staff activity sit on Java 21/Micronaut services and MongoDB. Tenant scope, approval routing, and membership rules are enforced server-side, including the package creation lock and extension approvals." },
-      { label: "ENGINEERING CHALLENGE", body: "Totals must reconcile with their drilldowns, and upgrades, transfers, extensions, and refunds must keep usage, approval, and sales-attribution rules intact across existing data." },
-      { label: "RESULT", body: "Delivered through shared team PRs that include collaborators' review changes." },
+      { label: "ARCHITECTURE", body: "Angular screens sit on Java 21 and Micronaut services with MongoDB. Tenant scope, approval routing and membership rules are enforced on the server, so a locked package stays locked whatever the screen sends." },
+      { label: "ENGINEERING CHALLENGE", body: "Totals have to match the drilldowns under them, and upgrades, transfers, extensions and refunds have to keep usage, approvals and sales credit right across existing data." },
+      { label: "RESULT", body: "Delivered through shared team pull requests, which include teammates’ review changes." },
     ],
   },
   {
@@ -215,9 +215,9 @@ export const caseStudies: CaseStudy[] = [
       { label: "Live", href: "https://agent-platform-popb.onrender.com/" },
     ],
     sections: [
-      { label: "ARCHITECTURE", body: "A React/TypeScript frontend talks to FastAPI. SQLAlchemy persists data in PostgreSQL, and document chunks are embedded in pgvector with project-scoped retrieval. Responses and tool or provider updates stream over SSE." },
-      { label: "ENGINEERING CHALLENGE", body: "One request crosses authentication, tenant ownership, retrieval, provider choice, tools, and streaming, so the server owns project access and token accounting, and the tool-calling loop is bounded." },
-      { label: "RESULT", body: "Includes automated tests and a public demo. Deployment-specific tenant-isolation testing is still needed." },
+      { label: "ARCHITECTURE", body: "A React and TypeScript frontend talks to FastAPI. PostgreSQL holds the data, with document chunks embedded in pgvector and searched per project." },
+      { label: "ENGINEERING CHALLENGE", body: "One request crosses sign-in, project ownership, search, model choice, tools and streaming. The server owns access and token budgets, and tool calls stop after a fixed number of turns." },
+      { label: "RESULT", body: "It has automated tests and a public demo. Tenant isolation still needs testing in a real deployment." },
     ],
   },
 

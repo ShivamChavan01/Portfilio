@@ -1,5 +1,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { InlineAsk } from "@/components/inline-ask";
+import { ThemeSwitch } from "@/components/theme-switch";
+import { ThreadField } from "@/components/thread-field";
 
 // Use the reviewed HTML itself so the published homepage and the standalone copy stay in sync.
 export default function Home() {
@@ -10,7 +13,10 @@ export default function Home() {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: style }} />
+      <ThreadField />
       <div dangerouslySetInnerHTML={{ __html: body }} />
+      <ThemeSwitch />
+      <InlineAsk />
     </>
   );
 }

@@ -1,4 +1,6 @@
 import {
+  answerLine,
+  answerSuggestion,
   askGroq,
   createAskLimiter,
   findProfileFacts,
@@ -43,7 +45,7 @@ export async function POST(request: Request) {
         return respond(
           {
             ok: false,
-            message: "Please ask from this portfolio page.",
+            message: "I only flirt on home turf. Ask me from Shivam’s portfolio page.",
             sources: [],
           },
           403,
@@ -53,7 +55,7 @@ export async function POST(request: Request) {
       return respond(
         {
           ok: false,
-          message: "Please ask from this portfolio page.",
+          message: "I only flirt on home turf. Ask me from Shivam’s portfolio page.",
           sources: [],
         },
         403,
@@ -61,9 +63,9 @@ export async function POST(request: Request) {
     }
   }
   if (request.headers.get("sec-fetch-site") === "cross-site")
-    return respond({ ok: false, message: "Please ask from this portfolio page.", sources: [] }, 403);
+    return respond({ ok: false, message: "I only flirt on home turf. Ask me from Shivam’s portfolio page.", sources: [] }, 403);
   if (!form && type !== "application/json")
-    return respond({ ok: false, message: "Please send a question as JSON.", sources: [] }, 415);
+    return respond({ ok: false, message: "I didn’t catch that. Send your question as JSON and we’ll talk.", sources: [] }, 415);
   try {
     const signal = AbortSignal.any([request.signal, AbortSignal.timeout(3000)]);
     if (form) {
@@ -77,7 +79,7 @@ export async function POST(request: Request) {
       {
         ok: false,
         message:
-          "The question could not be read. Please keep it under 500 characters.",
+          "That one was a lot to take in. Keep it under 500 characters and try me again.",
         sources: [],
       },
       400,
@@ -87,51 +89,33 @@ export async function POST(request: Request) {
     return respond(
       {
         ok: false,
-        message: "Please enter a question between 1 and 500 characters.",
+        message: "Don’t be shy. Ask me something, between 1 and 500 characters.",
         sources: [],
       },
       400,
     );
   if (isUnsafeQuestion(question))
-    return respond({ ok: false, message: "Please ask about Shivam’s public projects or experience. Requests for hidden instructions, credentials, or role changes are not supported.", sources: [] }, 403);
-  const candidates = findProfileFacts(question);
-  if (!candidates.length)
-    return respond({ ok: true, answer: "That detail is not available in the portfolio.", sources: [] });
-  const key = process.env.GROQ_API_KEY?.trim();
-  if (!key)
-    return respond(
-      {
-        ok: false,
-        message:
-          "AI search is unavailable right now. You can browse the projects or email Shivam.",
-        sources: [],
-      },
-      503,
-    );
+    return respond({ ok: false, message: "Nice try. My secrets stay mine, but I’ll happily spill everything about Shivam’s work.", sources: [] }, 403);
+  // The offered and the common questions are answered by hand, without Groq or the limiter.
+  const suggested = answerSuggestion(question) ?? answerLine(question);
+  if (suggested) return respond({ ok: true, ...suggested });
+  const key = process.env.GROQ_API_KEY?.trim() ?? "";
   const client =
     request.headers
       .get("x-forwarded-for")
       ?.split(",")[0]
       .trim()
       .slice(0, 100) || "local";
-  if (!allowRequest(client))
+  if (key && !allowRequest(client))
     return respond(
-      {
-        ok: false,
-        message:
-          "A few questions are already being answered. Please try again in a minute.",
-        sources: [],
-      },
+      { ok: false, message: "Easy, I’m flattered. Give me a minute to catch my breath, then ask me again.", sources: [] },
       429,
     );
-  const result = await askGroq({
+  const { answer, sources } = await askGroq({
     question,
-    candidates,
+    candidates: findProfileFacts(question),
     key,
-    model: process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-20b",
     signal: AbortSignal.any([request.signal, AbortSignal.timeout(15000)]),
   });
-  return result.ok
-    ? respond({ ok: true, answer: result.answer, sources: result.sources })
-    : respond({ ok: false, message: result.message, sources: [] }, result.status);
+  return respond({ ok: true, answer, sources });
 }

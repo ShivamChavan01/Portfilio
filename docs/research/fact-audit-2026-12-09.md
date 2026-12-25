@@ -4,16 +4,7 @@ This refresh covers GitHub activity since the 21 November review. It used author
 
 ## Employment (Eazytag / Strivo)
 
-Private repository `kirankumarmaili/garadi`. Merged PRs authored since 21 November:
-
-| PR | Merged | Change |
-| --- | --- | --- |
-| #1653 | 22 Nov | At-risk report, its totals and exports, and the Not visited bulk-notification audience now use each member's latest recorded visit at the selected gym. Includes an index migration. |
-| #1683 | 26 Nov | Guided membership extension: dates lock after sale, extension history, optional fee behind a feature flag, 365-day cap, combo cascade, admin approval routing for non-admin roles. |
-| #1721 | 1 Dec | Members covered by an active shared or family Gym membership can create their own PT or add-on. |
-| #1719 | 7 Dec | Package setting "Allow changes during creation"; when off, non-admin staff cannot deviate from package terms. Enforced in the backend and locked in the create form. |
-
-Not counted as shipped: #1726 (combo edit status re-evaluation and biometric re-enrolment) is open, and #1691 (follow-up toast fix) was closed without merging. The 4 November and 21 November evidence for earlier work stands. PRs include review changes by collaborators, so the copy keeps contribution wording. No outcome metrics were stated in the PRs, and none are published.
+The employment repository is private, so this note does not name it or list its pull requests. Work merged between 21 November and 9 December covered guided membership extensions, package terms that staff cannot change during creation, personal training for members on shared or family memberships, and at-risk reports based on each member's latest visit. Open and unmerged work was not counted. The pull requests include review changes by collaborators, so the copy keeps contribution wording. They stated no outcome metrics, and none are published.
 
 A closed, unmerged documentation PR to `pingdotgg/t3code` was not included.
 
@@ -40,4 +31,4 @@ Audit and verification wording was removed from the page and from public Ask ans
 - [Eclipse JKube authored PR search](https://github.com/eclipse-jkube/jkube/pulls?q=is%3Apr+author%3AShivamChavan01).
 - [OpenMetadata authored PR search](https://github.com/open-metadata/OpenMetadata/pulls?q=is%3Apr+author%3AShivamChavan01).
 
-The employment repository is private; PR details were read with the user's access.
+The employment repository is private; its pull requests were read with Shivam's access.
